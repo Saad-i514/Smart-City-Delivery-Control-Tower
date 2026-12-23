@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+tmp/
+.env
+.env.*
+!.env.example
+.vercel/
+results/dispatcher_audit.jsonl
+public/

@@ -1,0 +1,110 @@
+{
+  "oel_instance": {
+    "instance_id": "6716c2c3",
+    "grid_size": 38,
+    "terrain_cost": {
+      "road": 1,
+      "grass": 3,
+      "mud": 7,
+      "ford": 8
+    },
+    "obstacle_density": 0.219,
+    "start": [
+      11,
+      6
+    ],
+    "delivery_stops": [
+      [
+        12,
+        26
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        26,
+        20
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "adversary": "chaser",
+    "slip_probability": 0.12,
+    "adversary_search_depth": 6,
+    "twists": [
+      "wind_drift",
+      "rush_hour_time_varying_costs"
+    ]
+  },
+  "project_extension": {
+    "fleet_size": 4,
+    "vehicle_capacity": 7,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "hazmat"
+      ],
+      [
+        "standard",
+        "hazmat"
+      ],
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "hazmat",
+        "fragile"
+      ]
+    ],
+    "special_parcel_classes": [
+      "hazmat",
+      "fragile"
+    ],
+    "parcels_per_day": 41,
+    "stress_test_parcels": 125,
+    "horizon_slots": 8,
+    "time_window_width_slots": 2,
+    "charging_bays": 2,
+    "bn_extra_causes": [
+      "driver_fatigue",
+      "public_event"
+    ],
+    "risk_lambda": 1.59,
+    "disruptions": [
+      {
+        "slot": 2,
+        "type": "rush_parcel",
+        "target": 5
+      },
+      {
+        "slot": 3,
+        "type": "vehicle_breakdown",
+        "target": 1
+      },
+      {
+        "slot": 6,
+        "type": "depot_outage",
+        "target": 1
+      }
+    ]
+  },
+  "members": [
+    [
+      "Muhammad Saad bin Mazhar",
+      "508313"
+    ],
+    [
+      "Tooba Akram",
+      "534701"
+    ],
+    [
+      "Abeeha Noor",
+      "534659"
+    ]
+  ]
+}

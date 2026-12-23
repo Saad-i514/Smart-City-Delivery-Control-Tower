@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "status": "Solved",
+      "value": -158.5,
+      "nodes": 13,
+      "cutoffs": 0,
+      "depth": 2,
+      "method": "Minimax",
+      "runtime_ms": 0.5412000027718022
+    },
+    {
+      "status": "Solved",
+      "value": -158.5,
+      "nodes": 9,
+      "cutoffs": 2,
+      "depth": 2,
+      "method": "Alpha-Beta",
+      "runtime_ms": 0.6740999961039051
+    },
+    {
+      "status": "Solved",
+      "value": -152.0,
+      "nodes": 130,
+      "cutoffs": 0,
+      "depth": 4,
+      "method": "Minimax",
+      "runtime_ms": 1.8807000014930964
+    },
+    {
+      "status": "Solved",
+      "value": -152.0,
+      "nodes": 57,
+      "cutoffs": 16,
+      "depth": 4,
+      "method": "Alpha-Beta",
+      "runtime_ms": 2.024200002779253
+    }
+  ],
+  "smoke": true,
+  "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+}

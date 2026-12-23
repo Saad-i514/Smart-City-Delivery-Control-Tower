@@ -1,0 +1,12 @@
+[tool.vercel]
+entrypoint = "backend.tower.api:app"
+
+[tool.vercel.scripts]
+build = "npm ci --prefix frontend && npm run build --prefix frontend"
+
+[tool.vercel.fastapi.static]
+cdn = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "backend/tower/api.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{.venv/**,tmp/**,tests/**,docs/**,frontend/node_modules/**,frontend/src/**,results/risk_training.csv,results/first_day.json,results/dispatcher_audit.jsonl}"
+    }
+  }
+}

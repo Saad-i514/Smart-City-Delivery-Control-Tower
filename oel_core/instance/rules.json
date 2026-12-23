@@ -1,0 +1,7 @@
+{
+  "wind": true, "rush": true, "express": false, "period": 6,
+  "rush_phases": [2, 3], "rush_multiplier": 2.0,
+  "wind_vectors": [[0, 1], [0, 0], [-1, 0], [0, 0], [0, -1], [0, 0]],
+  "start_phase": 0
+}
+
