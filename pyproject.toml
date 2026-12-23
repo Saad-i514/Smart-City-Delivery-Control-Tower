@@ -1,3 +1,22 @@
+[project]
+name = "smart-city-delivery-control-tower"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+# Vercel installs from this manifest. Keep requirements.txt in sync for local setup.
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "pydantic==2.14.4",
+    "openai==3.76.1",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pgmpy==1.1.2",
+    "networkx==3.7",
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+    "statsmodels==0.15.0",
+]
+
 [tool.vercel]
 entrypoint = "backend.tower.api:app"
 
