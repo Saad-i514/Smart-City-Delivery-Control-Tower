@@ -6,7 +6,7 @@ CS-370 Artificial Intelligence semester project · Official instance **6716c2c3*
 
 Plan deliveries across a 3D city, assign parcels to eligible vehicles, and replay how the fleet responds to wind, traffic, slips, a rival courier, and depot disruptions. The Three.js dashboard calls a FastAPI backend that reuses the handwritten search engine from the open-ended lab. [AI-OEL repository](https://github.com/Saad-i514/AI-OEL)
 
-[Live dashboard](https://smart-city-delivery-control-tower.vercel.app/) · [10-page IEEE report](report/tower.pdf) · [Editable LaTeX](report/tower.tex) · [Experiment summary](results/experiment_summary.json)
+[Live dashboard](https://smart-city-delivery-control-tower.vercel.app/) · [10-page IEEE report](report/Final_PRoject.pdf) · [Editable LaTeX](report/tower.tex) · [Experiment summary](results/experiment_summary.json)
 
 ## Run locally
 

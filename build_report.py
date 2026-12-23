@@ -1,5 +1,6 @@
 """Rebuild the IEEE paper from the recorded campaign using Tectonic."""
 import json,os,subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -125,7 +126,15 @@ text=(out/'paper.in').read_text(encoding='utf8')
 for k,value in dict(v,team=STAMP).items():text=text.replace('@@'+k+'@@',value)
 assert '@@' not in text
 (out/'tower.tex').write_text(text,encoding='utf8')
-subprocess.run(['tectonic','--untrusted','--keep-logs','tower.tex'],cwd=out,check=True)
-pdf=PdfReader(out/'tower.pdf')
-print(STAMP,[len(page.extract_text()) for page in pdf.pages])
-assert len(pdf.pages)==10 and all('508313' in p.extract_text() for p in pdf.pages)
+# Publish the renamed PDF after the new build passes validation.
+with TemporaryDirectory(dir=out) as temporary:
+    subprocess.run(
+        ['tectonic', '--untrusted', '--outdir', temporary, 'tower.tex'],
+        cwd=out,
+        check=True,
+    )
+    compiled = Path(temporary) / 'tower.pdf'
+    pages = [page.extract_text() for page in PdfReader(compiled).pages]
+    assert len(pages) == 10 and all('508313' in page and 'Majid' in page for page in pages)
+    compiled.replace(out / 'Final_PRoject.pdf')
+print(STAMP, 'Built report/Final_PRoject.pdf (10 pages)')
