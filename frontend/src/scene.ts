@@ -4,6 +4,9 @@ import type { Bootstrap, Frame, Point, VehicleRoute } from './types';
 
 const PALETTE = ['#e8eadb','#a9bc97','#c9aa8e','#8eb6b7'];
 const VEHICLE_SCALE = 1.5;
+// Clear cells around the official depot, in fleet order (row, column offsets).
+const DEPOT_PARKING: readonly Point[] = [[0, -3], [1, -1], [-2, 1], [2, 2]];
+
 export class CityScene {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -11,7 +14,8 @@ export class CityScene {
   private controls: OrbitControls;
   private terrain: THREE.InstancedMesh | null = null;
   private routeGroup = new THREE.Group();
-  private vehicles = new Map<string, THREE.Group>();
+  private vehicles = new Map<string, { object: THREE.Group; parking: Point; cell: Point }>();
+  private depot: Point = [0, 0];
   private rival: THREE.Group;
   private width = 38;
   private grid: number[][] = [];
@@ -109,6 +113,7 @@ export class CityScene {
 
   load(data: Bootstrap): void {
     this.width = data.instance.size; this.grid = data.instance.grid; this.risk = data.risk_grid;
+    this.depot = data.instance.start;
     const count = this.grid.length * this.width;
     const slab = new THREE.Mesh(new THREE.BoxGeometry(this.width + 1.4, .55, this.grid.length + 1.4), this.material('#c5cdbb'));
     slab.position.y = -.36; slab.receiveShadow = true; this.scene.add(slab);
@@ -151,10 +156,14 @@ export class CityScene {
     });
     data.vehicles.forEach((vehicle, index) => {
       const object = this.van(vehicle.color);
-      const base = this.position(data.instance.start);
-      base.x += (index % 2 - .5) * .5; base.z += (Math.floor(index/2) - .5) * .5;
-      object.position.copy(base); object.add(this.label(vehicle.id, vehicle.color, VEHICLE_SCALE));
-      this.vehicles.set(vehicle.id, object); this.scene.add(object);
+      const [rowOffset, colOffset] = DEPOT_PARKING[index] ?? [0, 0];
+      const parking: Point = [this.depot[0] + rowOffset, this.depot[1] + colOffset];
+      const label = this.label(vehicle.id, vehicle.color, VEHICLE_SCALE);
+      label.scale.multiplyScalar(.5);
+      object.position.copy(this.position(parking));
+      object.add(label);
+      this.vehicles.set(vehicle.id, { object, parking, cell: this.depot });
+      this.scene.add(object);
     });
     this.rival.position.copy(this.position(data.instance.rival));
     this.setRoutes(data.routes); this.resize();
@@ -197,18 +206,24 @@ export class CityScene {
 
   frame(frame: Frame): void {
     frame.vehicles.forEach(vehicle => {
-      const object = this.vehicles.get(vehicle.id);
-      if (!object) return;
-      const next = this.position(vehicle.position);
-      const delta = next.clone().sub(object.position);
-      if (delta.lengthSq() > .001) object.rotation.y = Math.atan2(delta.x, delta.z);
-      object.position.copy(next);
+      const van = this.vehicles.get(vehicle.id);
+      if (!van) return;
+      const [row, col] = vehicle.position;
+      const parked = row === this.depot[0] && col === this.depot[1];
+      const [previousRow, previousCol] = van.cell;
+      if (parked) {
+        van.object.rotation.y = 0;
+      } else if (row !== previousRow || col !== previousCol) {
+        van.object.rotation.y = Math.atan2(col - previousCol, row - previousRow);
+      }
+      van.object.position.copy(this.position(parked ? van.parking : vehicle.position));
+      van.cell = vehicle.position;
     });
     this.rival.position.copy(this.position(frame.rival));
   }
 
   focusVehicle(id: string): void {
-    const target = this.vehicles.get(id)?.position;
+    const target = this.vehicles.get(id)?.object.position;
     if (target) {
       const offset = this.camera.position.clone().sub(this.controls.target);
       this.controls.target.copy(target); this.camera.position.copy(target).add(offset); this.controls.update();
