@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Bootstrap, Frame, Point, VehicleRoute } from './types';
 
 const PALETTE = ['#e8eadb','#a9bc97','#c9aa8e','#8eb6b7'];
+const VEHICLE_SCALE = 1.5;
 export class CityScene {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -70,19 +71,22 @@ export class CityScene {
 
   private van(color: string, rival = false): THREE.Group {
     const group = new THREE.Group();
+    const model = new THREE.Group();
+    model.scale.setScalar(VEHICLE_SCALE);
+    group.add(model);
     const body = new THREE.Mesh(new THREE.BoxGeometry(.48, .30, .75), this.material(color));
-    body.position.y = .29; body.castShadow = true; group.add(body);
+    body.position.y = .29; body.castShadow = true; model.add(body);
     const cab = new THREE.Mesh(new THREE.BoxGeometry(.44, .28, .27), this.material('#f4f2df'));
-    cab.position.set(0, .47, -.18); cab.castShadow = true; group.add(cab);
+    cab.position.set(0, .47, -.18); cab.castShadow = true; model.add(cab);
     const glass = new THREE.Mesh(new THREE.BoxGeometry(.37, .12, .015), this.material('#26463e'));
-    glass.position.set(0, .49, -.325); group.add(glass);
+    glass.position.set(0, .49, -.325); model.add(glass);
     const light = new THREE.Mesh(new THREE.BoxGeometry(.31, .03, .02), new THREE.MeshBasicMaterial({ color: '#ffe3a2' }));
-    light.position.set(0, .29, -.39); group.add(light);
+    light.position.set(0, .29, -.39); model.add(light);
     for (const x of [-.25, .25]) for (const z of [-.22, .24]) {
       const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.10, .10, .07, 10), this.material('#263a32'));
-      wheel.rotation.z = Math.PI / 2; wheel.position.set(x, .14, z); group.add(wheel);
+      wheel.rotation.z = Math.PI / 2; wheel.position.set(x, .14, z); model.add(wheel);
     }
-    if (rival) group.add(this.label('RIVAL', '#b85643', 1.05));
+    if (rival) group.add(this.label('RIVAL', '#b85643', 1.05 * VEHICLE_SCALE));
     return group;
   }
 
@@ -149,7 +153,7 @@ export class CityScene {
       const object = this.van(vehicle.color);
       const base = this.position(data.instance.start);
       base.x += (index % 2 - .5) * .5; base.z += (Math.floor(index/2) - .5) * .5;
-      object.position.copy(base); object.add(this.label(vehicle.id, vehicle.color, 1.0));
+      object.position.copy(base); object.add(this.label(vehicle.id, vehicle.color, VEHICLE_SCALE));
       this.vehicles.set(vehicle.id, object); this.scene.add(object);
     });
     this.rival.position.copy(this.position(data.instance.rival));
