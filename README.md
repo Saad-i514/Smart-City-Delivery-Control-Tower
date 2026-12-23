@@ -1,71 +1,142 @@
 # Smart City Delivery Control Tower
 
-CS-370 semester project — Muhammad Saad bin Mazhar (508313), Tooba Akram (534701), Abeeha Noor (534659).
+CS-370 Artificial Intelligence semester project · Official instance **6716c2c3**
 
-A working Python/FastAPI simulator and interactive Three.js dashboard for official instance **6716c2c3**. The instructor generator assigns a 38 × 38 city, four vehicles with capacity seven, 41 daily parcels, 125 stress parcels, eight slots, two depot bays, driver fatigue/public event risk causes, lambda 1.59 and three disruptions. Original metadata is in `config/official_project.json`.
+**Team** — Muhammad Saad bin Mazhar (508313), Tooba Akram (534701), Abeeha Noor (534659).
+
+Plan deliveries across a 3D city, assign parcels to eligible vehicles, and replay how the fleet responds to wind, traffic, slips, a rival courier, and depot disruptions. The Three.js dashboard calls a FastAPI backend that reuses the handwritten search engine from the open-ended lab. [AI-OEL repository](https://github.com/Saad-i514/AI-OEL)
+
+[Live dashboard](https://smart-city-delivery-control-tower.vercel.app/) · [10-page IEEE report](report/tower.pdf) · [Editable LaTeX](report/tower.tex) · [Experiment summary](results/experiment_summary.json)
 
 ## Run locally
 
-Requires Python 3.12 and Node.js 22.12+ (tested with Node 24).
+Requires **Python 3.12** and **Node.js 22.12+**. Run these commands from the semester repository.
 
-```powershell
+~~~powershell
+git clone https://github.com/Saad-i514/Smart-City-Delivery-Control-Tower.git
+Set-Location Smart-City-Delivery-Control-Tower
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 npm.cmd ci --prefix frontend
 npm.cmd run build --prefix frontend
 .\.venv\Scripts\python.exe launch.py
-```
+~~~
 
-Open http://127.0.0.1:8787. On Linux/macOS use `.venv/bin/python` and `npm`.
-The first schedule on a cold process takes longer while real OEL route costs are computed. The 3D city supports orbit, zoom, vehicle selection, terrain picking, route layers, risk shading and recorded day replay.
+Open [http://127.0.0.1:8787](http://127.0.0.1:8787). On macOS/Linux, use `cd`, `./.venv/bin/python`, and `npm` in place of the Windows equivalents. The first dashboard load computes the initial schedule and route costs. For frontend development, keep `launch.py` running and start `npm run dev --prefix frontend` in a second terminal. Vite proxies API requests to port 8787.
 
-For frontend development, run `npm.cmd run dev --prefix frontend` alongside `python launch.py`. Vite proxies `/api` to port 8787.
+## Use the dashboard
+
+| View | What it shows |
+| --- | --- |
+| City and fleet | Orbit and zoom the map, select vehicles, inspect terrain, and toggle route and risk layers. |
+| Scheduling | Run the daily or stress case using backtracking or min-conflicts. Inspect assignments, conflicts, and outstanding parcels. |
+| Risk | Query delay given evidence such as rain or rush hour. Compare exact inference and rejection sampling. |
+| Day replay | Run C0, C1, or C2 with a chosen seed. Scrub through recorded positions, deliveries, and disruptions. |
+| Dispatcher | Submit a natural-language request and inspect the proposed arguments and resulting tool trace. |
+| Experiments | Review saved campaign results and comparisons. |
+
+### OpenAI dispatcher
+
+Copy `.env.example` to `.env`, set `OPENAI_API_KEY`, and restart `launch.py`. The server reads the key. All other dashboard views work without it. Set `OPENAI_MODEL` if your project uses a different Responses API model. The recorded campaign used `gpt-6.1-terra`. Request schemas, vehicle IDs, stop IDs, and other arguments are validated before tool execution.
+
+| Tool | Example request |
+| --- | --- |
+| `plan_route` | Plan V3 through stops 1 and 3, delivering stop 3 first. |
+| `simulate` | Run C2 with seed 6716 and the assigned disruptions. |
+| `reschedule` | Reschedule from slot 3 with V2 unavailable. |
+| `query_risk` | What is the probability of a delay in rain during rush hour? |
+
+## Official instance
+
+| Setting | Value |
+| --- | --- |
+| Map | 38 × 38 grid with depot at (11, 6) |
+| Stops | (12, 26), (20, 15), (26, 20), (16, 0) |
+| Fleet | Four vehicles, seven units each |
+| Special capabilities | V1 and V2 carry hazmat, V3 carries fragile, V4 carries both |
+| Workload | 41 daily parcels, 125 stress parcels |
+| Schedule | Eight slots, two depot bays, nominal two-slot windows |
+| Rival | Chaser, six-ply search, slip probability 0.12 |
+| Bayesian risk | Driver fatigue and public event, with risk coefficient 1.59 |
+| Disruptions | Five urgent parcels at slot 2, V2 breakdown at slot 3, one-slot depot outage at slot 6 |
+
+Grid coordinates are zero-based `(row, column)`. The dispatcher uses one-based stop IDs and zero-based time slots. [Generated configuration](config/official_project.json) · [OEL source provenance](docs/oel_provenance.json)
+
+## How the system works
+
+1. **Route planning.** `Planner.plan(start, goals)` and `cost(a, b)` reuse OEL A* with the terrain-relaxed heuristic, phase-dependent wind, and rush costs. Docking cost requires the vehicle to end at the requested cell, even if it can cross the cell during wind drift.
+2. **Rival search.** A handwritten Minimax and Alpha-Beta search scores alternatives in a 7 × 7 local window. It uses remaining route cost, rival distance, stops delivered, and mobility. Slips can invalidate the planned actions and trigger replanning.
+3. **Fleet scheduling.** Minimum remaining values and forward checking drive backtracking. Min-conflicts repairs candidate assignments. The solver checks vehicle capability, load capacity, windows, depot bays, tour cost, and calm departures for fragile cargo.
+4. **Delay risk.** A six-node Bayesian network uses Laplace-smoothed counts from 3,000 synthetic duration trials. pgmpy computes exact probabilities and a handwritten rejection sampler estimates them. Risk-aware planning scales entry cost by `1 + 1.59 × P(delay)` for the selected evidence.
+5. **Simulation.** C0 uses capability-compatible round-robin assignment and ordinary OEL routing. C1 adds constraint scheduling. C2 adds risk-aware routing to C1. All three encounter the same seeded demand and assigned disruptions for each matched day. The reported total cost uses the same realized charge definition across policies.
+
+## Recorded results
+
+Ten matched days per policy use seeds **6716–6725**. Each day offers 46 orders including the urgent arrivals. Values are means with 95% confidence intervals.
+
+| Policy | On-time deliveries | Total realized cost | Rival interceptions |
+| --- | ---: | ---: | ---: |
+| C0 | 56.52% [40.66%, 72.38%] | 4,237.47 [2,949.20, 5,525.75] | 2.10 [0.73, 3.47] |
+| C1 | 74.78% [57.71%, 91.85%] | 3,986.98 [3,092.43, 4,881.53] | 1.80 [0.42, 3.18] |
+| C2 | 75.00% [57.91%, 92.09%] | 3,782.70 [2,962.74, 4,602.65] | 2.10 [1.01, 3.19] |
+
+C2 delivered one more order on time than C1 across 460 orders. The paired C2–C1 interval was **−14.94 to +15.37 percentage points**, so these runs leave the added benefit of risk weighting unresolved. [Integrated results](results/integrated_days.json) · [Individual day records](results/days/)
+
+- **Rival.** 12 calibration games, followed by 21 wins and nine losses in 30 held-out games. At six plies, Alpha-Beta reduced visits from 1,662 to 242 at the reference position and retained the same game value. [Tuning](results/tuning.json) · [Search comparison](results/rival_search.json) · [Games](results/rival_games.json)
+- **Scheduling.** Both solvers found feasible assignments for 41 parcels. With one load per vehicle per slot, two bays × eight slots × seven units caps the modeled day at 112. The 125-parcel case records a legal partial backtracking result and a conflicting min-conflicts assignment. [Solver runs](results/csp_comparison.json)
+- **Risk.** The exact delay probability in rain at rush hour was 69.17%. Given congestion, rain reduced the inferred probability of a public event from 36.35% to 28.80%, illustrating explaining away. The report compares both sampling budgets and shows a route change to stop 3. [Queries](results/risk_queries.json) · [Route comparison](results/risk_routes.json)
+- **Dispatcher.** All ten live requests met the expected tool and required-argument checks, including clarification on invalid IDs. Two requests left risk preference unspecified and the model selected ordinary routing. The evaluation sent acknowledgements for non-risk tool outputs. [Live audit](results/dispatcher.json)
+
+## Reproduce the experiments and report
+
+Install the development requirements above. Put Tectonic on PATH to compile the IEEEtran report. The first compile may download TeX resources. [Tectonic](https://tectonic-typesetting.github.io/)
+
+~~~powershell
+# Rebuild only the PDF and figures from the published results.
+.\.venv\Scripts\python.exe build_report.py
+
+# Rerun the simulator campaign and compile using the saved dispatcher audit.
+.\.venv\Scripts\python.exe run_all.py --report
+
+# Rerun everything, including ten paid OpenAI requests.
+.\.venv\Scripts\python.exe run_all.py --live --report
+
+# Run functional tests and the production frontend build.
+.\.venv\Scripts\python.exe -m pytest -q
+npm.cmd run build --prefix frontend
+~~~
+
+Run the full batch locally. Solver limits and model responses can yield different results on a rerun. Tables and figures are generated from the records, while the narrative in `report/paper.in` describes the published campaign. Review it after a new campaign. Use a separate checkout for `--quick` if you want to preserve the full measurements.
 
 ## Deploy on Vercel
 
-1. Import this GitHub repository. Set **Root Directory** to the repository root (`.`), and **Framework Preset** to **FastAPI**. Keep Build Command and Output Directory overrides unset. Commit `pyproject.toml`, `vercel.json`, `requirements.txt` and the pretrained `results/risk_model.json` together.
-2. Vercel runs the build script in `pyproject.toml`, compiles the Three.js frontend, and serves it alongside the Python API. Python 3.12 is pinned in `.python-version`; the API function has a 300-second ceiling.
-3. Optionally add `OPENAI_API_KEY` as a server environment variable and `OPENAI_MODEL` for an accessible Responses API model (default `gpt-6.1-terra`). Redeploy after changing variables. The rest of the dashboard works without a key.
-4. Check `/api/health`, then open `/`. Run a route and a risk query before trying a full simulated day.
+1. Import this repository with root directory `.` and framework preset **FastAPI**. Leave **Build Command** and **Output Directory** overrides unset.
+2. Vercel reads the Python dependencies and FastAPI entry point from `pyproject.toml`, pins Python through `.python-version`, and builds the frontend with the build script in `pyproject.toml`. Keep its dependency list aligned with `requirements.txt`, which is used for the local pip setup.
+3. Keep `results/risk_model.json` in the deployment. The backend loads the published model on demand. To enable the dispatcher, add `OPENAI_API_KEY` as a server environment variable and redeploy.
+4. Verify `/`, `/api/health`, and `/api/bootstrap` on the deployment. If Vercel returns `500 FUNCTION_INVOCATION_FAILED`, check Runtime Logs for the first exception. A missing `fastapi` import points to the Python dependency installation.
 
-The deployment uses the trained count-based Bayesian model; it does not train or write project files on startup. Dispatcher tool outputs update the browser in the same response, so the UI does not depend on consecutive requests reaching the same Python process. Schedules/replays remain browser/session previews, with process-local caches; they are not durable shared fleet records. Dispatcher audits use compact Vercel function logs, while local runs use an ignored JSONL file.
+The dashboard receives replay and schedule data in responses. The simulator uses process-local caches and does not provide persistent shared fleet records. [Vercel FastAPI documentation](https://vercel.com/docs/frameworks/backend/fastapi)
 
-The 300-second ceiling is a bound, not a completion guarantee on every hosting plan. Run full experiment batches locally. This is a classroom simulator; its APIs are public, with bounded arguments and solver budgets. Add authentication and persistent storage before using it as a shared operational service.
+## API and repository map
 
-Vercel setup follows its [FastAPI deployment documentation](https://vercel.com/docs/frameworks/backend/fastapi).
+FastAPI exposes an interactive schema at [local /docs](http://127.0.0.1:8787/docs).
 
-## OpenAI dispatcher
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/health` · `GET /api/bootstrap` | Instance health and initial dashboard data |
+| `POST /api/plan-route` · `POST /api/schedule` | Route and fleet assignment requests |
+| `POST /api/simulate` · `GET /api/latest-run` | Simulate a day or retrieve the latest run in the current process |
+| `POST /api/risk` · `POST /api/risk-map` | Conditional probabilities and spatial risk estimates |
+| `POST /api/dispatch` · `GET /api/experiments` | Validated language requests and saved results |
 
-Copy `.env.example` to `.env` locally, set your key and run `launch.py` again. Nonempty values in this project file override inherited environment values. The key stays on the Python server. Four real tools are exposed: `plan_route`, `simulate`, `reschedule`, `query_risk`. Tool schemas and instance IDs are validated before execution, with bounded model/tool loops. There is no offline imitation of an LLM.
+| Path | Contents |
+| --- | --- |
+| [backend/tower/](backend/tower/) | FastAPI, planner adapter, CSP, rival, risk model, simulation, dispatcher |
+| [frontend/](frontend/) | TypeScript and Three.js dashboard |
+| [config/](config/) / [oel_core/](oel_core/) | Official instance and preserved OEL planner |
+| [results/](results/) | Game, scheduling, risk, day, and dispatcher measurements |
+| [report/](report/) | IEEEtran template, LaTeX, plots, and compiled PDF |
+| [run_all.py](run_all.py) / [build_report.py](build_report.py) | Experiment orchestration and report generation |
+| [tests/](tests/) | Functional checks for real algorithms, matched day records, and HTTP boundaries |
 
-Example requests: “Plan V3 through stops 1 and 3, delivering stop 3 first”, “What is the delay risk in rain during rush hour?”, or “Reschedule from slot 3 with V2 unavailable”. Provider authentication errors are shown as errors. The ten live evaluation cases and their returned arguments are in [dispatcher.json](results/dispatcher.json). Non-risk tools sent an execution acknowledgement to the model during evaluation.
-
-## Implemented algorithms and model choices
-
-- Unchanged OEL search copied into `oel_core/`, with provenance hashes in `docs/oel_provenance.json`; `Planner.plan(start, goals)` and `cost(a,b)` reuse its handwritten A*/RTT search. Wind drift and phase-dependent rush costs are preserved. Docking costs end at the requested cell even when wind would carry a delivery route past it.
-- Handwritten alternating Minimax and Alpha-Beta in a 7 × 7 local window, four evaluation features, slips and replanning.
-- Handwritten MRV/forward-checking CSP and min-conflicts: capabilities, capacity, time windows, depot bays, OEL round-trip travel budget and fragile-parcel calm departure rule. One load per vehicle per slot is an explicit group assumption. Therefore 2 bays × 8 slots × 7 units gives a 112-unit upper bound, making the generated 125-parcel stress case infeasible under this model. Partial/conflicted outcomes remain visible.
-- Six-node Bayesian network learned from **3,000 synthetic OEL-route duration trials**, Laplace-smoothed counts, pgmpy exact inference, handwritten rejection sampling, explaining away and spatial risk-weighted routing. These are simulator measurements, not observations of real deliveries.
-- Integrated C0/C1/C2 days with the assigned rush-parcel arrival, V2 breakdown and depot outage; every animation frame is a recorded simulator position.
-
-## Semester results
-
-[10-page IEEE paper](report/tower.pdf) · [Editable LaTeX](report/tower.tex) · [Full results](results/experiment_summary.json) · [Day records](results/days)
-
-The tuned courier won 21 of 30 held-out games. Both schedulers solved the daily load. The stress case exceeded the 112-unit limit under the chosen bay convention. Ten matched days per policy produced 56.52%, 74.78% and 75.00% on-time service for C0, C1 and C2. All paired 95% intervals included zero. The ten live OpenAI requests met the requested-field checks. Two omitted routing preferences were resolved differently from the server default.
-
-## Reproduce
-
-Install the development requirements above and Tectonic on PATH. From the repository root run:
-
-```powershell
-.\.venv\Scripts\python.exe run_all.py --live --report
-```
-
-This command retrains the network, runs all days, solver comparisons, tuning and games, makes ten paid OpenAI requests using the local server key, and builds the report. Allow several minutes and network access for OpenAI and initial TeX resources. Omit --live to retain the committed transcript. Run python build_report.py to compile the existing records alone. Tables and plots derive from the data. The discussion in report/paper.in describes the published run and needs review after any rerun, especially for timing bounds and model responses. Run python -m pytest -q for functional checks. Use a separate checkout for --quick because it replaces full measurements with smoke records.
-
-The app uses the requested Three.js interface. The brief lists Streamlit, pygame or tkinter, so confirm the interface choice for assessment. The live demo and viva remain with the team.
-
-## Structure
-
-`backend/tower/` owns the API, planner adapter, CSP, rival, Bayesian model, simulator and dispatcher. `frontend/` owns the Three.js UI. `config/` is the official instance, `oel_core/` is the preserved search source, `results/` contains actual data, and `tests/` exercises real algorithms and HTTP boundaries. Secrets, virtual environments, build caches and local dispatcher transcripts are ignored by Git.
+The course brief lists Streamlit, pygame, or tkinter for the interface. This version uses the requested Three.js dashboard. The report explains the modeling assumptions, study limitations, and ethics of applying delay risk to service decisions. [Verification notes](docs/VERIFICATION.md)
