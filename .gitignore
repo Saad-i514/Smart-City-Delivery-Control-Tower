@@ -10,3 +10,4 @@ tmp/
 .vercel/
 results/dispatcher_audit.jsonl
 public/
+report/*.log

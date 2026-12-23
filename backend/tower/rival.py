@@ -88,7 +88,7 @@ def play_game(planner,seed=6716,depth=None,weights=None,turns=130):
     nearby=[p for p in city.component if 3<=game.distance(state[0],p)<=5]
     rival=rng.choice(sorted(nearby))
     planner.plan(META['start'],META['delivery_stops'])
-    replans=1;slips=nodes=0;cost=0.0;outcome='Draw'
+    replans=0;slips=nodes=0;cost=0.0;outcome='Draw'
     history=[dict(turn=0,courier=list(city.point(state[0])),rival=list(city.point(rival)),delivered=0,event='Start')]
     for turn in range(1,turns+1):
         result=game.choose(state,rival,depth,True)
@@ -100,9 +100,10 @@ def play_game(planner,seed=6716,depth=None,weights=None,turns=130):
             alternatives=[edge for edge in city.successors(state) if edge[0]!=target]
             if alternatives:
                 target,charge,action=rng.choice(alternatives)
-                slips+=1;replans+=1;event='Slip; OEL replanned'
+                slips+=1;event='Slip; OEL replanned'
                 remaining=[s for i,s in enumerate(city.stops) if not target[1]&(1<<i)]
-                if remaining:planner.plan(city.point(target[0]),remaining,target[2])
+                if remaining and rival not in action[0].cells:
+                    planner.plan(city.point(target[0]),remaining,target[2]);replans+=1
         state=target;cost+=charge
         captured=rival in action[0].cells
         if captured:outcome='Loss'
@@ -113,4 +114,4 @@ def play_game(planner,seed=6716,depth=None,weights=None,turns=130):
         history.append(dict(turn=turn,courier=list(city.point(state[0])),rival=list(city.point(rival)),
                             delivered=state[1].bit_count(),event=event))
         if outcome!='Draw':break
-    return dict(seed=seed,outcome=outcome,cost=cost,slips=slips,replans=replans,nodes=nodes,history=history)
+    return dict(seed=seed,outcome=outcome,cost=cost,slips=slips,replans=replans,nodes=nodes,turns=turn,delivered=state[1].bit_count(),history=history)

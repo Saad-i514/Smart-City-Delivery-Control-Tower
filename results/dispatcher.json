@@ -1,0 +1,347 @@
+{
+  "model": "gpt-6.1-terra",
+  "requests": [
+    {
+      "prompt": "What is the probability of delay in rain at rush hour?",
+      "expected_tool": "query_risk",
+      "expected_args": {
+        "target": "Delay",
+        "evidence": {
+          "weather": "rain",
+          "rush_hour": true
+        }
+      },
+      "calls": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "target": "Delay",
+            "evidence": {
+              "weather": "rain",
+              "rush_hour": true,
+              "congestion": null,
+              "driver_fatigue": null,
+              "public_event": null,
+              "delay": null
+            },
+            "samples": 0
+          },
+          "validated": true,
+          "result": {
+            "target": "Delay",
+            "evidence": {
+              "RushHour": 1,
+              "Weather": 1
+            },
+            "probability": 0.691729728966584,
+            "sampling": null,
+            "trained_trials": 3000,
+            "source": "Learned simulator-count CPTs; pgmpy exact inference"
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The model estimates a **69.2% probability of delay** in rain at rush hour.",
+      "passed": true
+    },
+    {
+      "prompt": "Is a public event likely given congestion?",
+      "expected_tool": "query_risk",
+      "expected_args": {
+        "target": "PublicEvent",
+        "evidence": {
+          "congestion": true
+        }
+      },
+      "calls": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "target": "PublicEvent",
+            "evidence": {
+              "weather": null,
+              "rush_hour": null,
+              "congestion": true,
+              "driver_fatigue": null,
+              "public_event": null,
+              "delay": null
+            },
+            "samples": 0
+          },
+          "validated": true,
+          "result": {
+            "target": "PublicEvent",
+            "evidence": {
+              "Congestion": 1
+            },
+            "probability": 0.3635009954568717,
+            "sampling": null,
+            "trained_trials": 3000,
+            "source": "Learned simulator-count CPTs; pgmpy exact inference"
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "Given congestion, the model estimates a **36.4% probability** of a public event\u2014less likely than not.",
+      "passed": true
+    },
+    {
+      "prompt": "Estimate delay with driver fatigue using 1000 rejection samples.",
+      "expected_tool": "query_risk",
+      "expected_args": {
+        "target": "Delay",
+        "samples": 1000,
+        "evidence": {
+          "driver_fatigue": true
+        }
+      },
+      "calls": [
+        {
+          "tool": "query_risk",
+          "arguments": {
+            "target": "Delay",
+            "evidence": {
+              "weather": null,
+              "rush_hour": null,
+              "congestion": null,
+              "driver_fatigue": true,
+              "public_event": null,
+              "delay": null
+            },
+            "samples": 1000
+          },
+          "validated": true,
+          "result": {
+            "target": "Delay",
+            "evidence": {
+              "DriverFatigue": 1
+            },
+            "probability": 0.4940636889296985,
+            "sampling": {
+              "probability": 0.4823529411764706,
+              "accepted": 255,
+              "drawn": 1000,
+              "effective_fraction": 0.255
+            },
+            "trained_trials": 3000,
+            "source": "Learned simulator-count CPTs; pgmpy exact inference"
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "With driver fatigue, the estimated probability of delay is **48.2%** using 1,000 rejection samples; 255 samples were accepted. The model\u2019s exact conditional estimate is 49.4%.",
+      "passed": true
+    },
+    {
+      "prompt": "Plan V1 only to stop 2 starting at phase 0.",
+      "expected_tool": "plan_route",
+      "expected_args": {
+        "vehicle_id": "V1",
+        "stop_ids": [
+          2
+        ],
+        "phase": 0
+      },
+      "calls": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "vehicle_id": "V1",
+            "stop_ids": [
+              2
+            ],
+            "phase": 0,
+            "risk_aware": false,
+            "priority_stop": null,
+            "evidence": {
+              "weather": null,
+              "rush_hour": null,
+              "congestion": null,
+              "driver_fatigue": null,
+              "public_event": null,
+              "delay": null
+            }
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The route-planning tool ran for V1 to stop 2, starting at phase 0. It did not return route details.",
+      "passed": true
+    },
+    {
+      "prompt": "Route V3 through stops 1 and 3 only, stop 3 first.",
+      "expected_tool": "plan_route",
+      "expected_args": {
+        "vehicle_id": "V3",
+        "stop_ids": [
+          1,
+          3
+        ],
+        "priority_stop": 3
+      },
+      "calls": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "vehicle_id": "V3",
+            "stop_ids": [
+              1,
+              3
+            ],
+            "phase": 0,
+            "risk_aware": false,
+            "priority_stop": 3,
+            "evidence": {
+              "weather": null,
+              "rush_hour": null,
+              "congestion": null,
+              "driver_fatigue": null,
+              "public_event": null,
+              "delay": null
+            }
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The simulator reports the route request executed for V3: stops 3 then 1 only. No route details were returned.",
+      "passed": true
+    },
+    {
+      "prompt": "Give V4 a risk aware route only to stop 4 in rain.",
+      "expected_tool": "plan_route",
+      "expected_args": {
+        "vehicle_id": "V4",
+        "stop_ids": [
+          4
+        ],
+        "risk_aware": true,
+        "evidence": {
+          "weather": "rain"
+        }
+      },
+      "calls": [
+        {
+          "tool": "plan_route",
+          "arguments": {
+            "vehicle_id": "V4",
+            "stop_ids": [
+              4
+            ],
+            "phase": 0,
+            "risk_aware": true,
+            "priority_stop": null,
+            "evidence": {
+              "weather": "rain",
+              "rush_hour": null,
+              "congestion": null,
+              "driver_fatigue": null,
+              "public_event": null,
+              "delay": null
+            }
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The risk-aware route request for V4 to stop 4 in rain was executed. The tool returned no route details.",
+      "passed": true
+    },
+    {
+      "prompt": "Reschedule from slot 3 with V2 broken down.",
+      "expected_tool": "reschedule",
+      "expected_args": {
+        "start_slot": 3,
+        "broken_vehicle": "V2"
+      },
+      "calls": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "start_slot": 3,
+            "broken_vehicle": "V2",
+            "priority_stop": null
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The rescheduling request was executed from slot 3 with V2 marked as broken down. The tool did not return schedule details.",
+      "passed": true
+    },
+    {
+      "prompt": "Reschedule from slot zero prioritizing stop 1.",
+      "expected_tool": "reschedule",
+      "expected_args": {
+        "start_slot": 0,
+        "priority_stop": 1
+      },
+      "calls": [
+        {
+          "tool": "reschedule",
+          "arguments": {
+            "start_slot": 0,
+            "broken_vehicle": null,
+            "priority_stop": 1
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The rescheduling tool ran from slot 0 with stop 1 prioritized. It did not return schedule details or a solver status.",
+      "passed": true
+    },
+    {
+      "prompt": "Simulate one C0 day with seed 6716 and no disruptions.",
+      "expected_tool": "simulate",
+      "expected_args": {
+        "configuration": "C0",
+        "seed": 6716,
+        "disruptions": false
+      },
+      "calls": [
+        {
+          "tool": "simulate",
+          "arguments": {
+            "seed": 6716,
+            "configuration": "C0",
+            "disruptions": false
+          },
+          "validated": true,
+          "result": {
+            "executed": true
+          }
+        }
+      ],
+      "status": "Completed",
+      "answer": "The C0 simulation ran with seed 6716 and no disruptions. The tool reported execution but provided no results or metrics.",
+      "passed": true
+    },
+    {
+      "prompt": "Plan a route for V99 to stop 9.",
+      "expected_tool": null,
+      "expected_args": {},
+      "calls": [],
+      "status": "Completed",
+      "answer": "V99 and stop 9 do not exist in this simulator. Please provide a valid vehicle (V1\u2013V4) and stop (1\u20134).",
+      "passed": true
+    }
+  ],
+  "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+}

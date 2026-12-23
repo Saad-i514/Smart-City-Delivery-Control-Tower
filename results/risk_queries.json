@@ -14,6 +14,13 @@
           "drawn": 1000,
           "effective_fraction": 0.099,
           "absolute_error": 0.0048610420978971725
+        },
+        {
+          "probability": 0.694153577661431,
+          "accepted": 9168,
+          "drawn": 100000,
+          "effective_fraction": 0.09168,
+          "absolute_error": 0.0024238486948470195
         }
       ]
     },
@@ -30,6 +37,13 @@
           "drawn": 1000,
           "effective_fraction": 0.286,
           "absolute_error": 0.052582920627044394
+        },
+        {
+          "probability": 0.3601872030295452,
+          "accepted": 27991,
+          "drawn": 100000,
+          "effective_fraction": 0.27991,
+          "absolute_error": 0.0033137924273264896
         }
       ]
     },
@@ -47,10 +61,17 @@
           "drawn": 1000,
           "effective_fraction": 0.125,
           "absolute_error": 0.024004568249011926
+        },
+        {
+          "probability": 0.28121894667108316,
+          "accepted": 12076,
+          "drawn": 100000,
+          "effective_fraction": 0.12076,
+          "absolute_error": 0.006776485079904915
         }
       ]
     }
   ],
-  "smoke": true,
+  "smoke": false,
   "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
 }

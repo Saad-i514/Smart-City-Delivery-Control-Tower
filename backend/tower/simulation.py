@@ -29,7 +29,7 @@ class DaySimulator:
 
     def run(self,seed=6716,configuration='C2',disruptions=True):
         if configuration not in ('C0','C1','C2'):raise ValueError('Choose C0, C1 or C2.')
-        rng=Random(seed);risk_aware=configuration=='C2'
+        arrivals=Random(seed+100000);rng=Random(seed);risk_aware=configuration=='C2'
         parcels=make_parcels(seed=seed)
         status={p.id:'Pending' for p in parcels}
         agents=[Agent(v['id'],tuple(META['start'])) for v in VEHICLES]
@@ -52,8 +52,9 @@ class DaySimulator:
             replans+=1
             if route['status']!='Solved':
                 agent.instructions=[];agent.status=route['status'];return False
-            agent.city=self.planner.city(agent.position,goals,phase,risk_aware,evidence(agent),end_at_goal=agent.returning)
-            agent.state=agent.city.initial;agent.instructions=list(route.get('instructions',[]))
+            agent.city=self.planner.model(goals,phase,risk_aware,evidence(agent),agent.returning)
+            cell=agent.city.cell(agent.position)
+            agent.state=(cell,agent.city.stop_bits.get(cell,0),phase,0);agent.instructions=list(route.get('instructions',[]))
             agent.status='Returning' if agent.returning else 'Delivering'
             return True
         def capture(agent,slot):
@@ -76,7 +77,7 @@ class DaySimulator:
                     kind=event['type'];target=event['target']
                     if kind=='rush_parcel':
                         first=len(parcels)+1
-                        added=[Parcel(f'P{first+i:03}',rng.randrange(1,5),'standard',slot,
+                        added=[Parcel(f'P{first+i:03}',arrivals.randrange(1,5),'standard',slot,
                                       min(7,slot+SETTINGS['time_window_width_slots']-1)) for i in range(target)]
                         parcels.extend(added);status.update({p.id:'Pending' for p in added})
                         message=f'{target} urgent parcels entered the queue.'
@@ -97,7 +98,7 @@ class DaySimulator:
             busy={(a.id,slot) for a in agents if a.position!=depot or a.cargo or a.returning}
             if configuration!='C0' and pending:
                 scheduler=Scheduler(self.planner,pending,start_slot=slot,disabled=disabled,outages=outages,busy=busy)
-                solved=scheduler.backtracking(time_limit=8)
+                solved=scheduler.backtracking(time_limit=60)
                 assigned={row['id']:(row['vehicle'],row['slot']) for row in solved['assignments']}
                 schedule_status=solved['status'];reschedules+=1
                 events.append(dict(slot=slot,type='reschedule',message=f'MRV/forward checking: {schedule_status}; {len(assigned)} pending parcels assigned.'))
@@ -107,7 +108,7 @@ class DaySimulator:
                 assigned={}
                 for index,p in enumerate(pending):
                     capable=[v['id'] for v in VEHICLES if p.kind in v['capabilities'] and v['id'] not in disabled]
-                    if capable:assigned[p.id]=(capable[index%len(capable)],slot)
+                    if capable and p.window_start<=slot:assigned[p.id]=(capable[index%len(capable)],slot)
                 schedule_status='Planner-only baseline'
             used_bays=set()
             for agent in agents:
@@ -169,7 +170,7 @@ class DaySimulator:
                     for parcel in delivered:
                         status[parcel.id]='Delivered';agent.delivered+=1
                         arrival=slot+agent.spent/SLOT_BUDGET
-                        if arrival<=parcel.window_end+1:on_time+=1
+                        if parcel.window_start<=arrival<=parcel.window_end+1:on_time+=1
                     if delivered:
                         agent.cargo=[p for p in agent.cargo if p not in delivered]
                     if not agent.cargo and not agent.returning:
@@ -189,6 +190,6 @@ class DaySimulator:
         return dict(seed=seed,configuration=configuration,delivered=delivered,total=len(parcels),
                     on_time=on_time,on_time_rate=on_time/len(parcels),total_cost=total_cost,
                     interceptions=interceptions,slips=slips,replans=replans,reschedules=reschedules,
-                    events=events,frames=frames,schedule_status=schedule_status,
+                    weather=world_weather,public_event=public,fatigue=fatigue,urgent_stops=[p.stop for p in parcels[41:]],events=events,frames=frames,schedule_status=schedule_status,
                     parcel_status=status,runtime_ms=(perf_counter()-started)*1000,
                     assumptions='121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.')

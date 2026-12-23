@@ -4,16 +4,36 @@
       {
         "seed": 6716,
         "configuration": "C0",
-        "delivered": 35,
+        "delivered": 16,
         "total": 46,
-        "on_time": 34,
-        "on_time_rate": 0.7391304347826086,
-        "total_cost": 3273.338183135328,
-        "interceptions": 3,
-        "slips": 82,
-        "replans": 160,
+        "on_time": 16,
+        "on_time_rate": 0.34782608695652173,
+        "total_cost": 2665.512400386785,
+        "interceptions": 4,
+        "slips": 48,
+        "replans": 126,
         "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          2,
+          2,
+          2
+        ],
         "events": [
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
           {
             "slot": 2,
             "type": "rush_parcel",
@@ -22,7 +42,140 @@
           {
             "slot": 2,
             "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
             "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 18735.623500004294,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6717,
+        "configuration": "C0",
+        "delivered": 30,
+        "total": 46,
+        "on_time": 27,
+        "on_time_rate": 0.5869565217391305,
+        "total_cost": 5425.036612683569,
+        "interceptions": 4,
+        "slips": 106,
+        "replans": 257,
+        "reschedules": 0,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 1
+        },
+        "urgent_stops": [
+          2,
+          1,
+          2,
+          4,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 15081.904799997574,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6718,
+        "configuration": "C0",
+        "delivered": 19,
+        "total": 46,
+        "on_time": 18,
+        "on_time_rate": 0.391304347826087,
+        "total_cost": 3092.218182643794,
+        "interceptions": 3,
+        "slips": 64,
+        "replans": 167,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 1,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          1,
+          1,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
           },
           {
             "slot": 2,
@@ -30,9 +183,58 @@
             "message": "V3 was intercepted; its undelivered cargo is counted as failed."
           },
           {
-            "slot": 2,
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 4,
             "type": "interception",
             "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 16337.80839999963,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6719,
+        "configuration": "C0",
+        "delivered": 35,
+        "total": 46,
+        "on_time": 34,
+        "on_time_rate": 0.7391304347826086,
+        "total_cost": 6075.422129645233,
+        "interceptions": 0,
+        "slips": 181,
+        "replans": 223,
+        "reschedules": 0,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        "events": [
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
           },
           {
             "slot": 3,
@@ -46,36 +248,47 @@
           }
         ],
         "schedule_status": "Planner-only baseline",
-        "runtime_ms": 59138.355000002775,
-        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model."
+        "runtime_ms": 9504.608699993696,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
       },
       {
-        "seed": 6716,
-        "configuration": "C1",
-        "delivered": 29,
+        "seed": 6720,
+        "configuration": "C0",
+        "delivered": 38,
         "total": 46,
-        "on_time": 29,
-        "on_time_rate": 0.6304347826086957,
-        "total_cost": 3229.6872440267125,
+        "on_time": 35,
+        "on_time_rate": 0.7608695652173914,
+        "total_cost": 5406.229900602094,
         "interceptions": 2,
-        "slips": 94,
-        "replans": 204,
-        "reschedules": 8,
+        "slips": 128,
+        "replans": 293,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 1,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
         "events": [
           {
-            "slot": 0,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
-          },
-          {
             "slot": 1,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
           },
           {
             "slot": 1,
             "type": "interception",
-            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
           },
           {
             "slot": 2,
@@ -83,67 +296,333 @@
             "message": "5 urgent parcels entered the queue."
           },
           {
-            "slot": 2,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
-          },
-          {
             "slot": 3,
             "type": "vehicle_breakdown",
             "message": "V2 broke down and is excluded from new assignments."
-          },
-          {
-            "slot": 3,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Solved; 24 pending parcels assigned."
-          },
-          {
-            "slot": 4,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
-          },
-          {
-            "slot": 4,
-            "type": "interception",
-            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
-          },
-          {
-            "slot": 5,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
           },
           {
             "slot": 6,
             "type": "depot_outage",
             "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 19016.65089999733,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6721,
+        "configuration": "C0",
+        "delivered": 34,
+        "total": 46,
+        "on_time": 34,
+        "on_time_rate": 0.7391304347826086,
+        "total_cost": 5555.359403595887,
+        "interceptions": 0,
+        "slips": 179,
+        "replans": 225,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          2,
+          1,
+          1,
+          2
+        ],
+        "events": [
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
           },
           {
             "slot": 6,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
-          },
-          {
-            "slot": 7,
-            "type": "reschedule",
-            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
           }
         ],
-        "schedule_status": "Infeasible",
-        "runtime_ms": 54056.28069999511,
-        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model."
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 17512.61720000184,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6722,
+        "configuration": "C0",
+        "delivered": 15,
+        "total": 46,
+        "on_time": 15,
+        "on_time_rate": 0.32608695652173914,
+        "total_cost": 2067.6764491796657,
+        "interceptions": 4,
+        "slips": 58,
+        "replans": 98,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 5521.475799992913,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6723,
+        "configuration": "C0",
+        "delivered": 35,
+        "total": 46,
+        "on_time": 34,
+        "on_time_rate": 0.7391304347826086,
+        "total_cost": 4997.016279708718,
+        "interceptions": 0,
+        "slips": 164,
+        "replans": 197,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          1,
+          3,
+          2,
+          3
+        ],
+        "events": [
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 11301.765199998044,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6724,
+        "configuration": "C0",
+        "delivered": 10,
+        "total": 46,
+        "on_time": 10,
+        "on_time_rate": 0.21739130434782608,
+        "total_cost": 1171.196395918444,
+        "interceptions": 4,
+        "slips": 37,
+        "replans": 60,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 4786.953600007109,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6725,
+        "configuration": "C0",
+        "delivered": 39,
+        "total": 46,
+        "on_time": 37,
+        "on_time_rate": 0.8043478260869565,
+        "total_cost": 5919.078412863311,
+        "interceptions": 0,
+        "slips": 190,
+        "replans": 229,
+        "reschedules": 0,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          3,
+          2,
+          4
+        ],
+        "events": [
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          }
+        ],
+        "schedule_status": "Planner-only baseline",
+        "runtime_ms": 16001.262799996766,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
       },
       {
         "seed": 6716,
-        "configuration": "C2",
-        "delivered": 24,
+        "configuration": "C1",
+        "delivered": 27,
         "total": 46,
-        "on_time": 24,
-        "on_time_rate": 0.5217391304347826,
-        "total_cost": 2404.473479613938,
+        "on_time": 27,
+        "on_time_rate": 0.5869565217391305,
+        "total_cost": 2665.9157959035824,
         "interceptions": 3,
-        "slips": 61,
-        "replans": 119,
+        "slips": 83,
+        "replans": 154,
         "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          2,
+          2,
+          2
+        ],
         "events": [
           {
             "slot": 0,
@@ -179,6 +658,11 @@
             "slot": 3,
             "type": "reschedule",
             "message": "MRV/forward checking: Solved; 24 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
           },
           {
             "slot": 3,
@@ -188,7 +672,309 @@
           {
             "slot": 4,
             "type": "reschedule",
-            "message": "MRV/forward checking: Solved; 17 pending parcels assigned."
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 37043.09130000183,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6717,
+        "configuration": "C1",
+        "delivered": 20,
+        "total": 46,
+        "on_time": 20,
+        "on_time_rate": 0.43478260869565216,
+        "total_cost": 2573.4023173646797,
+        "interceptions": 4,
+        "slips": 47,
+        "replans": 113,
+        "reschedules": 8,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 1
+        },
+        "urgent_stops": [
+          2,
+          1,
+          2,
+          4,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 12072.829299999285,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6718,
+        "configuration": "C1",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 45,
+        "on_time_rate": 0.9782608695652174,
+        "total_cost": 5580.182975672187,
+        "interceptions": 0,
+        "slips": 171,
+        "replans": 205,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 1,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          1,
+          1,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 21 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 11 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 5 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 5 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 30047.79419999977,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6719,
+        "configuration": "C1",
+        "delivered": 25,
+        "total": 46,
+        "on_time": 25,
+        "on_time_rate": 0.5434782608695652,
+        "total_cost": 2636.366105354558,
+        "interceptions": 4,
+        "slips": 68,
+        "replans": 146,
+        "reschedules": 8,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 30 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 23 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
           },
           {
             "slot": 4,
@@ -217,112 +1003,1677 @@
           }
         ],
         "schedule_status": "Infeasible",
-        "runtime_ms": 87982.04480001004,
-        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model."
+        "runtime_ms": 17171.172799993656,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6720,
+        "configuration": "C1",
+        "delivered": 29,
+        "total": 46,
+        "on_time": 27,
+        "on_time_rate": 0.5869565217391305,
+        "total_cost": 4246.310978991638,
+        "interceptions": 3,
+        "slips": 99,
+        "replans": 247,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 1,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 33 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 20 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 6 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 13114.987900000415,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6721,
+        "configuration": "C1",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 46,
+        "on_time_rate": 1.0,
+        "total_cost": 4913.458956622826,
+        "interceptions": 0,
+        "slips": 145,
+        "replans": 185,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          2,
+          1,
+          1,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 29 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 21 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 14 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 11 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 4 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 4 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 11322.37380000879,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6722,
+        "configuration": "C1",
+        "delivered": 44,
+        "total": 46,
+        "on_time": 43,
+        "on_time_rate": 0.9347826086956522,
+        "total_cost": 5565.904996078431,
+        "interceptions": 0,
+        "slips": 175,
+        "replans": 208,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 30 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 19 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 15 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 12 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 6 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 6 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 29795.657700000447,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6723,
+        "configuration": "C1",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 45,
+        "on_time_rate": 0.9782608695652174,
+        "total_cost": 4614.20028436698,
+        "interceptions": 0,
+        "slips": 133,
+        "replans": 171,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          1,
+          3,
+          2,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 22 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 12 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 23329.43770001293,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6724,
+        "configuration": "C1",
+        "delivered": 23,
+        "total": 46,
+        "on_time": 22,
+        "on_time_rate": 0.4782608695652174,
+        "total_cost": 2601.4148253964636,
+        "interceptions": 4,
+        "slips": 73,
+        "replans": 142,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 6 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 6 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 13 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 21039.259500001208,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6725,
+        "configuration": "C1",
+        "delivered": 45,
+        "total": 46,
+        "on_time": 44,
+        "on_time_rate": 0.9565217391304348,
+        "total_cost": 4472.650065729487,
+        "interceptions": 0,
+        "slips": 150,
+        "replans": 180,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          3,
+          2,
+          4
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 35 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 33 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 22 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 11 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 12026.416100008646,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6716,
+        "configuration": "C2",
+        "delivered": 43,
+        "total": 46,
+        "on_time": 43,
+        "on_time_rate": 0.9347826086956522,
+        "total_cost": 3399.104241297663,
+        "interceptions": 3,
+        "slips": 93,
+        "replans": 146,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          2,
+          2,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 24 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 17 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 59576.05639999383,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6717,
+        "configuration": "C2",
+        "delivered": 33,
+        "total": 46,
+        "on_time": 33,
+        "on_time_rate": 0.717391304347826,
+        "total_cost": 4440.055840995024,
+        "interceptions": 2,
+        "slips": 93,
+        "replans": 182,
+        "reschedules": 8,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 1
+        },
+        "urgent_stops": [
+          2,
+          1,
+          2,
+          4,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 19 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 14 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 5 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 68274.23579999595,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6718,
+        "configuration": "C2",
+        "delivered": 31,
+        "total": 46,
+        "on_time": 31,
+        "on_time_rate": 0.6739130434782609,
+        "total_cost": 3304.326652531915,
+        "interceptions": 4,
+        "slips": 88,
+        "replans": 154,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 1,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          1,
+          1,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 21 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 4,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 73595.70579999126,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6719,
+        "configuration": "C2",
+        "delivered": 20,
+        "total": 46,
+        "on_time": 20,
+        "on_time_rate": 0.43478260869565216,
+        "total_cost": 2188.841453704993,
+        "interceptions": 3,
+        "slips": 66,
+        "replans": 111,
+        "reschedules": 8,
+        "weather": 1,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 1,
+          "V4": 0
+        },
+        "urgent_stops": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 30 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 20812.752199999522,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6720,
+        "configuration": "C2",
+        "delivered": 15,
+        "total": 46,
+        "on_time": 15,
+        "on_time_rate": 0.32608695652173914,
+        "total_cost": 1595.6881245954407,
+        "interceptions": 3,
+        "slips": 53,
+        "replans": 111,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 1,
+          "V2": 1,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 0,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 33 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 5 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 12369.883299994399,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6721,
+        "configuration": "C2",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 46,
+        "on_time_rate": 1.0,
+        "total_cost": 4902.402061908612,
+        "interceptions": 0,
+        "slips": 168,
+        "replans": 206,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          2,
+          1,
+          1,
+          2
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 29 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 21 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 14 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 11 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 4 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 4 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 29298.621699999785,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6722,
+        "configuration": "C2",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 43,
+        "on_time_rate": 0.9347826086956522,
+        "total_cost": 4849.055238288724,
+        "interceptions": 0,
+        "slips": 178,
+        "replans": 210,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          4,
+          1,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 30 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 19 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 15 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 12 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 6 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 6 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 40155.15880000021,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6723,
+        "configuration": "C2",
+        "delivered": 40,
+        "total": 46,
+        "on_time": 40,
+        "on_time_rate": 0.8695652173913043,
+        "total_cost": 4650.277734486248,
+        "interceptions": 3,
+        "slips": 147,
+        "replans": 253,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 0
+        },
+        "urgent_stops": [
+          4,
+          1,
+          3,
+          2,
+          3
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 34 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 22 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 16 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 12 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 5,
+            "type": "interception",
+            "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 25085.148500002106,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6724,
+        "configuration": "C2",
+        "delivered": 32,
+        "total": 46,
+        "on_time": 28,
+        "on_time_rate": 0.6086956521739131,
+        "total_cost": 4008.5504777878436,
+        "interceptions": 3,
+        "slips": 106,
+        "replans": 200,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 1,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "interception",
+            "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 32 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "interception",
+            "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 25 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 13 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "interception",
+            "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Infeasible",
+        "runtime_ms": 30620.16190000577,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+      },
+      {
+        "seed": 6725,
+        "configuration": "C2",
+        "delivered": 46,
+        "total": 46,
+        "on_time": 46,
+        "on_time_rate": 1.0,
+        "total_cost": 4488.649559192476,
+        "interceptions": 0,
+        "slips": 157,
+        "replans": 187,
+        "reschedules": 8,
+        "weather": 0,
+        "public_event": 0,
+        "fatigue": {
+          "V1": 0,
+          "V2": 0,
+          "V3": 0,
+          "V4": 1
+        },
+        "urgent_stops": [
+          4,
+          2,
+          3,
+          2,
+          4
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+          },
+          {
+            "slot": 1,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 35 pending parcels assigned."
+          },
+          {
+            "slot": 2,
+            "type": "rush_parcel",
+            "message": "5 urgent parcels entered the queue."
+          },
+          {
+            "slot": 2,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 33 pending parcels assigned."
+          },
+          {
+            "slot": 3,
+            "type": "vehicle_breakdown",
+            "message": "V2 broke down and is excluded from new assignments."
+          },
+          {
+            "slot": 3,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 22 pending parcels assigned."
+          },
+          {
+            "slot": 4,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 15 pending parcels assigned."
+          },
+          {
+            "slot": 5,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 11 pending parcels assigned."
+          },
+          {
+            "slot": 6,
+            "type": "depot_outage",
+            "message": "Depot loading is unavailable for 1 slot(s)."
+          },
+          {
+            "slot": 6,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          },
+          {
+            "slot": 7,
+            "type": "reschedule",
+            "message": "MRV/forward checking: Solved; 7 pending parcels assigned."
+          }
+        ],
+        "schedule_status": "Solved",
+        "runtime_ms": 26805.432900000596,
+        "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+        "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
       }
     ],
     "summary": [
       {
         "configuration": "C0",
         "on_time_rate": {
-          "n": 1,
-          "mean": 0.7391304347826086,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 0.5652173913043478,
+          "ci95_low": 0.40662526857705306,
+          "ci95_high": 0.7238095140316425
         },
         "total_cost": {
-          "n": 1,
-          "mean": 3273.338183135328,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 4237.47461672275,
+          "ci95_low": 2949.20039006425,
+          "ci95_high": 5525.7488433812505
         },
         "interceptions": {
-          "n": 1,
-          "mean": 3,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 2.1,
+          "ci95_low": 0.732272848601031,
+          "ci95_high": 3.467727151398969
         },
         "replans": {
-          "n": 1,
-          "mean": 160,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 187.5,
+          "ci95_low": 134.76563860614533,
+          "ci95_high": 240.23436139385467
         },
         "slips": {
-          "n": 1,
-          "mean": 82,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 115.5,
+          "ci95_low": 72.08563433027541,
+          "ci95_high": 158.9143656697246
         }
       },
       {
         "configuration": "C1",
         "on_time_rate": {
-          "n": 1,
-          "mean": 0.6304347826086957,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 0.7478260869565218,
+          "ci95_low": 0.5771241527105924,
+          "ci95_high": 0.9185280212024511
         },
         "total_cost": {
-          "n": 1,
-          "mean": 3229.6872440267125,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 3986.9807301480832,
+          "ci95_low": 3092.4331048324684,
+          "ci95_high": 4881.528355463698
         },
         "interceptions": {
-          "n": 1,
-          "mean": 2,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 1.8,
+          "ci95_low": 0.4177991423454248,
+          "ci95_high": 3.1822008576545753
         },
         "replans": {
-          "n": 1,
-          "mean": 204,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 175.1,
+          "ci95_low": 147.3647067089735,
+          "ci95_high": 202.8352932910265
         },
         "slips": {
-          "n": 1,
-          "mean": 94,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 114.4,
+          "ci95_low": 81.48114368658554,
+          "ci95_high": 147.31885631341447
         }
       },
       {
         "configuration": "C2",
         "on_time_rate": {
-          "n": 1,
-          "mean": 0.5217391304347826,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 0.75,
+          "ci95_low": 0.5791328588753382,
+          "ci95_high": 0.9208671411246618
         },
         "total_cost": {
-          "n": 1,
-          "mean": 2404.473479613938,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 3782.695138478894,
+          "ci95_low": 2962.73744808214,
+          "ci95_high": 4602.652828875648
         },
         "interceptions": {
-          "n": 1,
-          "mean": 3,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 2.1,
+          "ci95_low": 1.00987910909812,
+          "ci95_high": 3.19012089090188
         },
         "replans": {
-          "n": 1,
-          "mean": 119,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 176,
+          "ci95_low": 143.52143091176993,
+          "ci95_high": 208.47856908823007
         },
         "slips": {
-          "n": 1,
-          "mean": 61,
-          "ci95_low": null,
-          "ci95_high": null
+          "n": 10,
+          "mean": 114.9,
+          "ci95_low": 83.2757045097212,
+          "ci95_high": 146.52429549027883
         }
       }
     ]
   },
-  "smoke": true,
+  "smoke": false,
   "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
 }

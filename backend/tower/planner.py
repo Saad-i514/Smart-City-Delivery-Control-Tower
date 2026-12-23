@@ -52,6 +52,17 @@ class Planner:
                             replace(RULES,start_phase=phase),META['instance_id'],entry_multipliers=multiplier,
                             required_end=tuple(goals[0]) if end_at_goal else None)
 
+    def model(self,goals,phase,risk,evidence,end_at_goal):
+        goals=tuple(set(map(tuple,goals)))
+        if not risk:evidence=None
+        with self.lock:
+            model_key=(tuple(sorted(goals)),risk,phase if risk else None,
+                       tuple(sorted((evidence or {}).items())),end_at_goal)
+            if model_key not in self.models:
+                if len(self.models)>=24:self.models.pop(next(iter(self.models)))
+                self.models[model_key]=self.city(META['start'],tuple(sorted(goals)),phase,risk,evidence,end_at_goal)
+            return self.models[model_key]
+
     def plan(self,start,goals,phase=0,risk=False,evidence=None,priority=None,end_at_goal=False):
         start=tuple(start)
         goals=tuple(dict.fromkeys(tuple(p) for p in goals))
@@ -88,11 +99,7 @@ class Planner:
             self.calls+=1
             if key in self.cache:
                 return self.cache[key]
-            model_key=(tuple(sorted(goals)),risk,phase if risk else None,
-                       tuple(sorted((evidence or {}).items())),end_at_goal)
-            if model_key not in self.models:
-                self.models[model_key]=self.city(META['start'],tuple(sorted(goals)),phase,risk,evidence,end_at_goal)
-            city=self.models[model_key]
+            city=self.model(goals,phase,risk,evidence,end_at_goal)
             cell=city.cell(start)
             initial=(cell,city.stop_bits.get(cell,0),phase,0)
             result=search(city,'A*','RTT',max_expansions=150000,time_limit=20,memory_mb=128,initial=initial)

@@ -3,11 +3,29 @@
     {
       "status": "Solved",
       "value": -158.5,
+      "nodes": 4,
+      "cutoffs": 0,
+      "depth": 1,
+      "method": "Minimax",
+      "runtime_ms": 0.13830000534653664
+    },
+    {
+      "status": "Solved",
+      "value": -158.5,
+      "nodes": 4,
+      "cutoffs": 0,
+      "depth": 1,
+      "method": "Alpha-Beta",
+      "runtime_ms": 0.10469999688211828
+    },
+    {
+      "status": "Solved",
+      "value": -158.5,
       "nodes": 13,
       "cutoffs": 0,
       "depth": 2,
       "method": "Minimax",
-      "runtime_ms": 0.5412000027718022
+      "runtime_ms": 0.18420000560581684
     },
     {
       "status": "Solved",
@@ -16,7 +34,25 @@
       "cutoffs": 2,
       "depth": 2,
       "method": "Alpha-Beta",
-      "runtime_ms": 0.6740999961039051
+      "runtime_ms": 0.2294000005349517
+    },
+    {
+      "status": "Solved",
+      "value": -149.5,
+      "nodes": 40,
+      "cutoffs": 0,
+      "depth": 3,
+      "method": "Minimax",
+      "runtime_ms": 0.3541999903973192
+    },
+    {
+      "status": "Solved",
+      "value": -149.5,
+      "nodes": 28,
+      "cutoffs": 4,
+      "depth": 3,
+      "method": "Alpha-Beta",
+      "runtime_ms": 0.5173999961698428
     },
     {
       "status": "Solved",
@@ -25,7 +61,7 @@
       "cutoffs": 0,
       "depth": 4,
       "method": "Minimax",
-      "runtime_ms": 1.8807000014930964
+      "runtime_ms": 0.9865000029094517
     },
     {
       "status": "Solved",
@@ -34,9 +70,45 @@
       "cutoffs": 16,
       "depth": 4,
       "method": "Alpha-Beta",
-      "runtime_ms": 2.024200002779253
+      "runtime_ms": 1.1318999895593151
+    },
+    {
+      "status": "Solved",
+      "value": -147.5,
+      "nodes": 480,
+      "cutoffs": 0,
+      "depth": 5,
+      "method": "Minimax",
+      "runtime_ms": 5.066099998657592
+    },
+    {
+      "status": "Solved",
+      "value": -147.5,
+      "nodes": 130,
+      "cutoffs": 30,
+      "depth": 5,
+      "method": "Alpha-Beta",
+      "runtime_ms": 3.5414000012679026
+    },
+    {
+      "status": "Solved",
+      "value": -150.0,
+      "nodes": 1662,
+      "cutoffs": 0,
+      "depth": 6,
+      "method": "Minimax",
+      "runtime_ms": 20.610299994586967
+    },
+    {
+      "status": "Solved",
+      "value": -150.0,
+      "nodes": 242,
+      "cutoffs": 84,
+      "depth": 6,
+      "method": "Alpha-Beta",
+      "runtime_ms": 6.42060000973288
     }
   ],
-  "smoke": true,
+  "smoke": false,
   "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
 }

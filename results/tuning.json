@@ -1,0 +1,167 @@
+{
+  "results": {
+    "candidates": [
+      {
+        "weights": {
+          "progress": -1.0,
+          "safety": 2.5,
+          "delivered": 60.0,
+          "mobility": 0.5
+        },
+        "score": 36,
+        "runs": [
+          {
+            "seed": 6100,
+            "outcome": "Draw",
+            "cost": 290.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 9557,
+            "turns": 45,
+            "delivered": 2
+          },
+          {
+            "seed": 6101,
+            "outcome": "Loss",
+            "cost": 257.0,
+            "slips": 5,
+            "replans": 4,
+            "nodes": 9457,
+            "turns": 37,
+            "delivered": 1
+          },
+          {
+            "seed": 6102,
+            "outcome": "Draw",
+            "cost": 353.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 9472,
+            "turns": 45,
+            "delivered": 2
+          },
+          {
+            "seed": 6103,
+            "outcome": "Draw",
+            "cost": 334.0,
+            "slips": 5,
+            "replans": 5,
+            "nodes": 10643,
+            "turns": 45,
+            "delivered": 1
+          }
+        ]
+      },
+      {
+        "weights": {
+          "progress": -1.0,
+          "safety": 0.5,
+          "delivered": 60.0,
+          "mobility": 0.5
+        },
+        "score": 26,
+        "runs": [
+          {
+            "seed": 6100,
+            "outcome": "Draw",
+            "cost": 290.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 9495,
+            "turns": 45,
+            "delivered": 2
+          },
+          {
+            "seed": 6101,
+            "outcome": "Loss",
+            "cost": 236.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 7877,
+            "turns": 32,
+            "delivered": 1
+          },
+          {
+            "seed": 6102,
+            "outcome": "Draw",
+            "cost": 353.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 9405,
+            "turns": 45,
+            "delivered": 2
+          },
+          {
+            "seed": 6103,
+            "outcome": "Loss",
+            "cost": 272.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 10324,
+            "turns": 37,
+            "delivered": 1
+          }
+        ]
+      },
+      {
+        "weights": {
+          "progress": -1.0,
+          "safety": 6.0,
+          "delivered": 60.0,
+          "mobility": 0.5
+        },
+        "score": 34,
+        "runs": [
+          {
+            "seed": 6100,
+            "outcome": "Draw",
+            "cost": 290.0,
+            "slips": 4,
+            "replans": 4,
+            "nodes": 9557,
+            "turns": 45,
+            "delivered": 2
+          },
+          {
+            "seed": 6101,
+            "outcome": "Draw",
+            "cost": 279.0,
+            "slips": 6,
+            "replans": 6,
+            "nodes": 11701,
+            "turns": 45,
+            "delivered": 1
+          },
+          {
+            "seed": 6102,
+            "outcome": "Loss",
+            "cost": 119.0,
+            "slips": 3,
+            "replans": 2,
+            "nodes": 4791,
+            "turns": 21,
+            "delivered": 0
+          },
+          {
+            "seed": 6103,
+            "outcome": "Draw",
+            "cost": 313.0,
+            "slips": 5,
+            "replans": 5,
+            "nodes": 11170,
+            "turns": 45,
+            "delivered": 1
+          }
+        ]
+      }
+    ],
+    "selected": {
+      "progress": -1.0,
+      "safety": 2.5,
+      "delivered": 60.0,
+      "mobility": 0.5
+    }
+  },
+  "smoke": false,
+  "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+}

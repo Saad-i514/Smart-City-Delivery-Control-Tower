@@ -1,0 +1,157 @@
+{
+  "seed": 6724,
+  "configuration": "C1",
+  "delivered": 23,
+  "total": 46,
+  "on_time": 22,
+  "on_time_rate": 0.4782608695652174,
+  "total_cost": 2601.4148253964636,
+  "interceptions": 4,
+  "slips": 73,
+  "replans": 142,
+  "reschedules": 8,
+  "weather": 0,
+  "public_event": 0,
+  "fatigue": {
+    "V1": 0,
+    "V2": 1,
+    "V3": 0,
+    "V4": 1
+  },
+  "urgent_stops": [
+    3,
+    3,
+    1,
+    1,
+    1
+  ],
+  "events": [
+    {
+      "slot": 0,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Solved; 41 pending parcels assigned."
+    },
+    {
+      "slot": 1,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Solved; 31 pending parcels assigned."
+    },
+    {
+      "slot": 1,
+      "type": "interception",
+      "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 1,
+      "type": "interception",
+      "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 1,
+      "type": "interception",
+      "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 2,
+      "type": "rush_parcel",
+      "message": "5 urgent parcels entered the queue."
+    },
+    {
+      "slot": 2,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Infeasible; 6 pending parcels assigned."
+    },
+    {
+      "slot": 3,
+      "type": "vehicle_breakdown",
+      "message": "V2 broke down and is excluded from new assignments."
+    },
+    {
+      "slot": 3,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Infeasible; 6 pending parcels assigned."
+    },
+    {
+      "slot": 4,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+    },
+    {
+      "slot": 5,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Solved; 13 pending parcels assigned."
+    },
+    {
+      "slot": 5,
+      "type": "interception",
+      "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 6,
+      "type": "depot_outage",
+      "message": "Depot loading is unavailable for 1 slot(s)."
+    },
+    {
+      "slot": 6,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+    },
+    {
+      "slot": 7,
+      "type": "reschedule",
+      "message": "MRV/forward checking: Infeasible; 0 pending parcels assigned."
+    }
+  ],
+  "schedule_status": "Infeasible",
+  "parcel_status": {
+    "P001": "Delivered",
+    "P002": "Delivered",
+    "P003": "Delivered",
+    "P004": "Delivered",
+    "P005": "Delivered",
+    "P006": "Delivered",
+    "P007": "Expired",
+    "P008": "Expired",
+    "P009": "Expired",
+    "P010": "Expired",
+    "P011": "Delivered",
+    "P012": "Delivered",
+    "P013": "Intercepted",
+    "P014": "Delivered",
+    "P015": "Pending",
+    "P016": "Pending",
+    "P017": "Delivered",
+    "P018": "Delivered",
+    "P019": "Intercepted",
+    "P020": "Delivered",
+    "P021": "Delivered",
+    "P022": "Delivered",
+    "P023": "Expired",
+    "P024": "Delivered",
+    "P025": "Expired",
+    "P026": "Delivered",
+    "P027": "Delivered",
+    "P028": "Delivered",
+    "P029": "Pending",
+    "P030": "Expired",
+    "P031": "Pending",
+    "P032": "Pending",
+    "P033": "Delivered",
+    "P034": "Delivered",
+    "P035": "Intercepted",
+    "P036": "Delivered",
+    "P037": "Intercepted",
+    "P038": "Delivered",
+    "P039": "Expired",
+    "P040": "Delivered",
+    "P041": "Expired",
+    "P042": "Expired",
+    "P043": "Expired",
+    "P044": "Expired",
+    "P045": "Expired",
+    "P046": "Expired"
+  },
+  "runtime_ms": 21039.259500001208,
+  "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+  "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+}

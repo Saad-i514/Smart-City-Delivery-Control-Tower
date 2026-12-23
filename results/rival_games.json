@@ -1,25 +1,338 @@
 {
   "results": {
+    "proportions": {
+      "Win": [
+        0.5212421239810444,
+        0.8333525181143747
+      ],
+      "Draw": [
+        0,
+        0.11351339476145204
+      ],
+      "Loss": [
+        0.16664748188562525,
+        0.4787578760189556
+      ]
+    },
+    "replans": {
+      "n": 30,
+      "mean": 7.666666666666667,
+      "ci95_low": 5.833856589837514,
+      "ci95_high": 9.49947674349582
+    },
     "runs": [
       {
         "seed": 6716,
-        "outcome": "Draw",
-        "cost": 93.0,
+        "outcome": "Win",
+        "cost": 594.0,
+        "slips": 7,
+        "replans": 7,
+        "nodes": 18515,
+        "turns": 76,
+        "delivered": 4
+      },
+      {
+        "seed": 6717,
+        "outcome": "Win",
+        "cost": 526.0,
+        "slips": 12,
+        "replans": 12,
+        "nodes": 17257,
+        "turns": 83,
+        "delivered": 4
+      },
+      {
+        "seed": 6718,
+        "outcome": "Win",
+        "cost": 530.0,
+        "slips": 8,
+        "replans": 8,
+        "nodes": 17948,
+        "turns": 83,
+        "delivered": 4
+      },
+      {
+        "seed": 6719,
+        "outcome": "Win",
+        "cost": 589.0,
+        "slips": 9,
+        "replans": 9,
+        "nodes": 16952,
+        "turns": 82,
+        "delivered": 4
+      },
+      {
+        "seed": 6720,
+        "outcome": "Loss",
+        "cost": 128.0,
+        "slips": 3,
+        "replans": 3,
+        "nodes": 1915,
+        "turns": 11,
+        "delivered": 0
+      },
+      {
+        "seed": 6721,
+        "outcome": "Win",
+        "cost": 566.0,
+        "slips": 12,
+        "replans": 12,
+        "nodes": 19968,
+        "turns": 98,
+        "delivered": 4
+      },
+      {
+        "seed": 6722,
+        "outcome": "Loss",
+        "cost": 251.0,
+        "slips": 9,
+        "replans": 8,
+        "nodes": 8651,
+        "turns": 41,
+        "delivered": 1
+      },
+      {
+        "seed": 6723,
+        "outcome": "Win",
+        "cost": 688.0,
+        "slips": 9,
+        "replans": 9,
+        "nodes": 17896,
+        "turns": 86,
+        "delivered": 4
+      },
+      {
+        "seed": 6724,
+        "outcome": "Win",
+        "cost": 544.0,
+        "slips": 16,
+        "replans": 16,
+        "nodes": 18920,
+        "turns": 89,
+        "delivered": 4
+      },
+      {
+        "seed": 6725,
+        "outcome": "Win",
+        "cost": 518.0,
+        "slips": 5,
+        "replans": 5,
+        "nodes": 15252,
+        "turns": 74,
+        "delivered": 4
+      },
+      {
+        "seed": 6726,
+        "outcome": "Loss",
+        "cost": 109.0,
+        "slips": 2,
+        "replans": 2,
+        "nodes": 4009,
+        "turns": 16,
+        "delivered": 1
+      },
+      {
+        "seed": 6727,
+        "outcome": "Win",
+        "cost": 529.0,
+        "slips": 8,
+        "replans": 8,
+        "nodes": 16842,
+        "turns": 76,
+        "delivered": 4
+      },
+      {
+        "seed": 6728,
+        "outcome": "Win",
+        "cost": 673.0,
+        "slips": 10,
+        "replans": 10,
+        "nodes": 23701,
+        "turns": 104,
+        "delivered": 4
+      },
+      {
+        "seed": 6729,
+        "outcome": "Win",
+        "cost": 550.0,
+        "slips": 4,
+        "replans": 4,
+        "nodes": 15763,
+        "turns": 73,
+        "delivered": 4
+      },
+      {
+        "seed": 6730,
+        "outcome": "Win",
+        "cost": 498.0,
+        "slips": 12,
+        "replans": 12,
+        "nodes": 15716,
+        "turns": 73,
+        "delivered": 4
+      },
+      {
+        "seed": 6731,
+        "outcome": "Loss",
+        "cost": 80.0,
+        "slips": 2,
+        "replans": 2,
+        "nodes": 2589,
+        "turns": 11,
+        "delivered": 0
+      },
+      {
+        "seed": 6732,
+        "outcome": "Loss",
+        "cost": 71.0,
         "slips": 0,
+        "replans": 0,
+        "nodes": 930,
+        "turns": 6,
+        "delivered": 0
+      },
+      {
+        "seed": 6733,
+        "outcome": "Win",
+        "cost": 594.0,
+        "slips": 7,
+        "replans": 7,
+        "nodes": 15717,
+        "turns": 76,
+        "delivered": 4
+      },
+      {
+        "seed": 6734,
+        "outcome": "Win",
+        "cost": 502.0,
+        "slips": 16,
+        "replans": 16,
+        "nodes": 16702,
+        "turns": 85,
+        "delivered": 4
+      },
+      {
+        "seed": 6735,
+        "outcome": "Loss",
+        "cost": 246.0,
+        "slips": 5,
+        "replans": 5,
+        "nodes": 7037,
+        "turns": 30,
+        "delivered": 0
+      },
+      {
+        "seed": 6736,
+        "outcome": "Win",
+        "cost": 512.0,
+        "slips": 12,
+        "replans": 12,
+        "nodes": 18274,
+        "turns": 85,
+        "delivered": 4
+      },
+      {
+        "seed": 6737,
+        "outcome": "Win",
+        "cost": 794.0,
+        "slips": 14,
+        "replans": 14,
+        "nodes": 23729,
+        "turns": 106,
+        "delivered": 4
+      },
+      {
+        "seed": 6738,
+        "outcome": "Win",
+        "cost": 506.0,
+        "slips": 3,
+        "replans": 3,
+        "nodes": 14743,
+        "turns": 71,
+        "delivered": 4
+      },
+      {
+        "seed": 6739,
+        "outcome": "Win",
+        "cost": 687.0,
+        "slips": 17,
+        "replans": 17,
+        "nodes": 19439,
+        "turns": 97,
+        "delivered": 4
+      },
+      {
+        "seed": 6740,
+        "outcome": "Win",
+        "cost": 590.0,
+        "slips": 7,
+        "replans": 7,
+        "nodes": 18122,
+        "turns": 80,
+        "delivered": 4
+      },
+      {
+        "seed": 6741,
+        "outcome": "Loss",
+        "cost": 24.0,
+        "slips": 1,
         "replans": 1,
-        "nodes": 138
+        "nodes": 454,
+        "turns": 3,
+        "delivered": 0
+      },
+      {
+        "seed": 6742,
+        "outcome": "Win",
+        "cost": 538.0,
+        "slips": 4,
+        "replans": 4,
+        "nodes": 16280,
+        "turns": 74,
+        "delivered": 4
+      },
+      {
+        "seed": 6743,
+        "outcome": "Win",
+        "cost": 601.0,
+        "slips": 13,
+        "replans": 13,
+        "nodes": 18776,
+        "turns": 89,
+        "delivered": 4
+      },
+      {
+        "seed": 6744,
+        "outcome": "Loss",
+        "cost": 146.0,
+        "slips": 3,
+        "replans": 3,
+        "nodes": 6274,
+        "turns": 25,
+        "delivered": 1
+      },
+      {
+        "seed": 6745,
+        "outcome": "Loss",
+        "cost": 49.0,
+        "slips": 1,
+        "replans": 1,
+        "nodes": 644,
+        "turns": 4,
+        "delivered": 0
       }
     ],
     "outcomes": {
-      "Draw": 1
+      "Win": 21,
+      "Loss": 9
     },
     "mean_cost": {
-      "n": 1,
-      "mean": 93.0,
-      "ci95_low": null,
-      "ci95_high": null
+      "n": 30,
+      "mean": 441.1,
+      "ci95_low": 356.93919655629196,
+      "ci95_high": 525.2608034437081
     }
   },
-  "smoke": true,
+  "smoke": false,
   "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
 }

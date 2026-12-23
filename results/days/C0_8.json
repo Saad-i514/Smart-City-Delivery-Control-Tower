@@ -1,0 +1,117 @@
+{
+  "seed": 6724,
+  "configuration": "C0",
+  "delivered": 10,
+  "total": 46,
+  "on_time": 10,
+  "on_time_rate": 0.21739130434782608,
+  "total_cost": 1171.196395918444,
+  "interceptions": 4,
+  "slips": 37,
+  "replans": 60,
+  "reschedules": 0,
+  "weather": 0,
+  "public_event": 0,
+  "fatigue": {
+    "V1": 0,
+    "V2": 1,
+    "V3": 0,
+    "V4": 1
+  },
+  "urgent_stops": [
+    3,
+    3,
+    1,
+    1,
+    1
+  ],
+  "events": [
+    {
+      "slot": 0,
+      "type": "interception",
+      "message": "V1 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 0,
+      "type": "interception",
+      "message": "V2 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 1,
+      "type": "interception",
+      "message": "V4 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 1,
+      "type": "interception",
+      "message": "V3 was intercepted; its undelivered cargo is counted as failed."
+    },
+    {
+      "slot": 2,
+      "type": "rush_parcel",
+      "message": "5 urgent parcels entered the queue."
+    },
+    {
+      "slot": 3,
+      "type": "vehicle_breakdown",
+      "message": "V2 broke down and is excluded from new assignments."
+    },
+    {
+      "slot": 6,
+      "type": "depot_outage",
+      "message": "Depot loading is unavailable for 1 slot(s)."
+    }
+  ],
+  "schedule_status": "Planner-only baseline",
+  "parcel_status": {
+    "P001": "Intercepted",
+    "P002": "Delivered",
+    "P003": "Delivered",
+    "P004": "Delivered",
+    "P005": "Expired",
+    "P006": "Expired",
+    "P007": "Expired",
+    "P008": "Expired",
+    "P009": "Expired",
+    "P010": "Expired",
+    "P011": "Expired",
+    "P012": "Expired",
+    "P013": "Expired",
+    "P014": "Expired",
+    "P015": "Pending",
+    "P016": "Pending",
+    "P017": "Intercepted",
+    "P018": "Delivered",
+    "P019": "Delivered",
+    "P020": "Delivered",
+    "P021": "Intercepted",
+    "P022": "Expired",
+    "P023": "Expired",
+    "P024": "Expired",
+    "P025": "Expired",
+    "P026": "Expired",
+    "P027": "Expired",
+    "P028": "Expired",
+    "P029": "Pending",
+    "P030": "Expired",
+    "P031": "Pending",
+    "P032": "Pending",
+    "P033": "Intercepted",
+    "P034": "Delivered",
+    "P035": "Delivered",
+    "P036": "Delivered",
+    "P037": "Delivered",
+    "P038": "Expired",
+    "P039": "Expired",
+    "P040": "Expired",
+    "P041": "Expired",
+    "P042": "Expired",
+    "P043": "Expired",
+    "P044": "Expired",
+    "P045": "Expired",
+    "P046": "Expired"
+  },
+  "runtime_ms": 4786.953600007109,
+  "assumptions": "121 motion rounds and 360 travel-cost units per slot; loaded vehicles return to depot before the next load; explicit one-load-per-slot depot model.",
+  "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
+}

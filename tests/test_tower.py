@@ -130,3 +130,31 @@ def test_http_without_lifespan_and_argument_validation(tower):
     assert client.post('/api/simulate',json={'configuration':'invented'}).status_code==422
     assert client.post('/api/schedule',json={'method':'library_solver'}).status_code==400
     assert client.post('/api/risk',json={'evidence':{'weather':'snow'}}).status_code==422
+
+def test_regenerated_official_city_and_extension():
+    import numpy as np
+    from oel_core.oel_instance import make_instance,make_project_extension
+    ids=['508313','534701','534659']
+    metadata,grid=make_instance(ids)
+    assert np.array_equal(grid,GRID)
+    assert json.loads(json.dumps(metadata))==META
+    assert make_project_extension(ids)==SETTINGS
+
+
+def test_matched_day_records():
+    folder=PROJECT/'results'
+    summary=json.loads((folder/'experiment_summary.json').read_text())
+    days=summary['days_per_configuration']
+    for i in range(days):
+        rows=[json.loads((folder/'days'/f'C{c}_{i}.json').read_text()) for c in range(3)]
+        for key in ('urgent_stops','seed','weather','public_event','fatigue'):
+            assert rows[0][key]==rows[1][key]==rows[2][key]
+        for c,r in enumerate(rows):
+            assert r['configuration']==f'C{c}' and r['seed']==6716+i
+            assert r['total']==len(r['parcel_status'])==46
+            assert r['delivered']==list(r['parcel_status'].values()).count('Delivered')
+            assert r['on_time_rate']==pytest.approx(r['on_time']/46)
+            events=[(e['slot'],e['type']) for e in r['events']]
+            for e in SETTINGS['disruptions']:
+                assert (e['slot'],e['type']) in events
+                if c:assert (e['slot'],'reschedule') in events

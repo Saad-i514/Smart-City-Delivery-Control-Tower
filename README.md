@@ -38,7 +38,7 @@ Vercel setup follows its [FastAPI deployment documentation](https://vercel.com/d
 
 Copy `.env.example` to `.env` locally, set your key and run `launch.py` again. Nonempty values in this project file override inherited environment values. The key stays on the Python server. Four real tools are exposed: `plan_route`, `simulate`, `reschedule`, `query_risk`. Tool schemas and instance IDs are validated before execution, with bounded model/tool loops. There is no offline imitation of an LLM.
 
-Example requests: “Plan V3 through stops 1 and 3, delivering stop 3 first”, “What is the delay risk in rain during rush hour?”, or “Reschedule from slot 3 with V2 unavailable”. Provider authentication errors are shown as errors. The last attempted live provider check failed authentication; a successful live model run has **not** been claimed.
+Example requests: “Plan V3 through stops 1 and 3, delivering stop 3 first”, “What is the delay risk in rain during rush hour?”, or “Reschedule from slot 3 with V2 unavailable”. Provider authentication errors are shown as errors. The ten live evaluation cases and their returned arguments are in [dispatcher.json](results/dispatcher.json). Non-risk tools sent an execution acknowledgement to the model during evaluation.
 
 ## Implemented algorithms and model choices
 
@@ -48,18 +48,23 @@ Example requests: “Plan V3 through stops 1 and 3, delivering stop 3 first”, 
 - Six-node Bayesian network learned from **3,000 synthetic OEL-route duration trials**, Laplace-smoothed counts, pgmpy exact inference, handwritten rejection sampling, explaining away and spatial risk-weighted routing. These are simulator measurements, not observations of real deliveries.
 - Integrated C0/C1/C2 days with the assigned rush-parcel arrival, V2 breakdown and depot outage; every animation frame is a recorded simulator position.
 
-## Validation and remaining academic deliverables
+## Semester results
+
+[10-page IEEE paper](report/tower.pdf) · [Editable LaTeX](report/tower.tex) · [Full results](results/experiment_summary.json) · [Day records](results/days)
+
+The tuned courier won 21 of 30 held-out games. Both schedulers solved the daily load. The stress case exceeded the 112-unit limit under the chosen bay convention. Ten matched days per policy produced 56.52%, 74.78% and 75.00% on-time service for C0, C1 and C2. All paired 95% intervals included zero. The ten live OpenAI requests met the requested-field checks. Two omitted routing preferences were resolved differently from the server default.
+
+## Reproduce
+
+Install the development requirements above and Tectonic on PATH. From the repository root run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-npm.cmd run build --prefix frontend
-.\.venv\Scripts\python.exe run_all.py --quick
-.\.venv\Scripts\python.exe run_all.py
+.\.venv\Scripts\python.exe run_all.py --live --report
 ```
 
-`run_all.py` records actual search/CSP/risk/game/day measurements. Default settings run 30 games and 10 days for each configuration and can take a long time; `--quick` is a smoke evaluation and is explicitly labelled as such. It never calls OpenAI or spends API credit. Committed results contain one smoke game and one day per configuration: C0 delivered 35/46, C1 29/46, C2 24/46 for seed 6716 with disruptions. These are actual outcomes, not evidence that adding risk improves performance. More days and evaluation tuning are needed. The dashboard labels this as a smoke evaluation, with no confidence interval for single-day groups.
+This command retrains the network, runs all days, solver comparisons, tuning and games, makes ten paid OpenAI requests using the local server key, and builds the report. Allow several minutes and network access for OpenAI and initial TeX resources. Omit --live to retain the committed transcript. Run python build_report.py to compile the existing records alone. Tables and plots derive from the data. The discussion in report/paper.in describes the published run and needs review after any rerun, especially for timing bounds and model responses. Run python -m pytest -q for functional checks. Use a separate checkout for --quick because it replaces full measurements with smoke records.
 
-This commit is the functional application milestone. The semester project's final **8–10 page IEEE report, full evaluated/tuned experiment campaign, ten successful live dispatcher requests, and demo recording** remain to be completed and reviewed. The earlier OEL's six-page IEEE report and completed experiments belong to the separate AI-OEL repository. Instructor approval of the proposed OEL express-permit third twist remains pending; it stays disabled by default.
+The app uses the requested Three.js interface. The brief lists Streamlit, pygame or tkinter, so confirm the interface choice for assessment. The live demo and viva remain with the team.
 
 ## Structure
 

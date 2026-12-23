@@ -2,9 +2,129 @@
   "results": [
     {
       "parcels": 41,
-      "status": "Time limit",
+      "status": "Solved",
       "method": "MRV + forward checking",
       "assignments": [
+        {
+          "id": "P001",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P002",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P017",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P018",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P033",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P034",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P036",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P003",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
+        {
+          "id": "P004",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
+        {
+          "id": "P005",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
+        {
+          "id": "P022",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
+        {
+          "id": "P037",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
         {
           "id": "P019",
           "stop": 3,
@@ -14,11 +134,291 @@
           "units": 1,
           "vehicle": "V3",
           "slot": 1
+        },
+        {
+          "id": "P020",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P035",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P006",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P007",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P008",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P021",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P024",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P038",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P039",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P010",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P025",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P040",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P041",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P023",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P009",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 4
+        },
+        {
+          "id": "P011",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 4
+        },
+        {
+          "id": "P012",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 4
+        },
+        {
+          "id": "P026",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 4
+        },
+        {
+          "id": "P028",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 4
+        },
+        {
+          "id": "P014",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P027",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 5
+        },
+        {
+          "id": "P013",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P015",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P029",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P030",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P016",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 7,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 7
+        },
+        {
+          "id": "P031",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 7,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P032",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
         }
       ],
-      "tried": 1,
-      "runtime_ms": 3947.407800005749,
-      "unassigned": 40,
+      "tried": 41,
+      "runtime_ms": 14738.841099999263,
+      "unassigned": 0,
       "conflicts": [],
       "conflict_score": 0,
       "depot_capacity_upper_bound": 112,
@@ -27,7 +427,7 @@
     },
     {
       "parcels": 41,
-      "status": "Conflicts remain",
+      "status": "Solved",
       "method": "Min-conflicts",
       "assignments": [
         {
@@ -61,18 +461,18 @@
           "slot": 0
         },
         {
-          "id": "P034",
-          "stop": 2,
+          "id": "P001",
+          "stop": 1,
           "kind": "hazmat",
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V4",
-          "slot": 0
+          "vehicle": "V1",
+          "slot": 1
         },
         {
-          "id": "P001",
-          "stop": 1,
+          "id": "P002",
+          "stop": 2,
           "kind": "hazmat",
           "window_start": 0,
           "window_end": 1,
@@ -86,6 +486,16 @@
           "kind": "standard",
           "window_start": 1,
           "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 1
+        },
+        {
+          "id": "P034",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
           "units": 1,
           "vehicle": "V1",
           "slot": 1
@@ -111,6 +521,16 @@
           "slot": 1
         },
         {
+          "id": "P019",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
           "id": "P020",
           "stop": 4,
           "kind": "fragile",
@@ -129,66 +549,6 @@
           "units": 1,
           "vehicle": "V3",
           "slot": 1
-        },
-        {
-          "id": "P002",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P019",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P038",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 2
-        },
-        {
-          "id": "P006",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 2
-        },
-        {
-          "id": "P022",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 2
-        },
-        {
-          "id": "P024",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 2
         },
         {
           "id": "P007",
@@ -231,11 +591,31 @@
           "slot": 2
         },
         {
+          "id": "P006",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
           "id": "P008",
           "stop": 4,
           "kind": "standard",
           "window_start": 2,
           "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P022",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
           "units": 1,
           "vehicle": "V4",
           "slot": 2
@@ -271,24 +651,24 @@
           "slot": 3
         },
         {
-          "id": "P011",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P028",
+          "id": "P024",
           "stop": 4,
           "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
+          "window_start": 2,
+          "window_end": 3,
           "units": 1,
-          "vehicle": "V1",
-          "slot": 4
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P038",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
         },
         {
           "id": "P025",
@@ -303,6 +683,16 @@
         {
           "id": "P009",
           "stop": 1,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 4
+        },
+        {
+          "id": "P028",
+          "stop": 4,
           "kind": "hazmat",
           "window_start": 4,
           "window_end": 5,
@@ -341,23 +731,23 @@
           "slot": 5
         },
         {
+          "id": "P011",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 5
+        },
+        {
           "id": "P026",
           "stop": 2,
           "kind": "hazmat",
           "window_start": 4,
           "window_end": 5,
           "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P014",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V4",
           "slot": 5
         },
         {
@@ -369,6 +759,26 @@
           "units": 1,
           "vehicle": "V4",
           "slot": 5
+        },
+        {
+          "id": "P013",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P014",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
         },
         {
           "id": "P030",
@@ -391,13 +801,13 @@
           "slot": 6
         },
         {
-          "id": "P013",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 6,
+          "id": "P031",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 7,
           "window_end": 7,
           "units": 1,
-          "vehicle": "V1",
+          "vehicle": "V3",
           "slot": 7
         },
         {
@@ -407,17 +817,7 @@
           "window_start": 7,
           "window_end": 7,
           "units": 1,
-          "vehicle": "V3",
-          "slot": 7
-        },
-        {
-          "id": "P031",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 7,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V4",
           "slot": 7
         },
         {
@@ -441,84 +841,11 @@
           "slot": 7
         }
       ],
-      "tried": 6,
-      "runtime_ms": 2415.959300007671,
+      "tried": 108,
+      "runtime_ms": 1990.608299995074,
       "unassigned": 0,
-      "conflicts": [
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P001",
-            "P003",
-            "P037",
-            "P002",
-            "P019",
-            "P018",
-            "P020",
-            "P035"
-          ],
-          "penalty": 1
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P004",
-            "P005",
-            "P008",
-            "P006",
-            "P022",
-            "P024",
-            "P007",
-            "P039",
-            "P038"
-          ],
-          "penalty": 2
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P009",
-            "P040",
-            "P041",
-            "P011",
-            "P028",
-            "P025"
-          ],
-          "penalty": 1
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P012",
-            "P026",
-            "P014",
-            "P027"
-          ],
-          "penalty": 1
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P013",
-            "P016",
-            "P031",
-            "P029",
-            "P032"
-          ],
-          "penalty": 1
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P017",
-            "P036",
-            "P033",
-            "P034"
-          ],
-          "penalty": 1
-        }
-      ],
-      "conflict_score": 7,
+      "conflicts": [],
+      "conflict_score": 0,
       "depot_capacity_upper_bound": 112,
       "structural_note": null,
       "slot_travel_budget": 360.0
@@ -529,154 +856,29 @@
       "method": "MRV + forward checking",
       "assignments": [
         {
-          "id": "P019",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P020",
-          "stop": 4,
-          "kind": "fragile",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P035",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P051",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P067",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P083",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P115",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P099",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P023",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 3
-        },
-        {
-          "id": "P055",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 3
-        },
-        {
-          "id": "P056",
-          "stop": 4,
-          "kind": "fragile",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 3
-        },
-        {
-          "id": "P087",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 3
-        },
-        {
-          "id": "P027",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 5
-        }
-      ],
-      "tried": 13,
-      "runtime_ms": 2021.0012000025017,
-      "unassigned": 112,
-      "conflicts": [],
-      "conflict_score": 0,
-      "depot_capacity_upper_bound": 112,
-      "structural_note": "125 parcels exceed the 112-unit upper bound under the documented one-load-per-vehicle-per-slot depot model.",
-      "slot_travel_budget": 360.0
-    },
-    {
-      "parcels": 125,
-      "status": "Conflicts remain",
-      "method": "Min-conflicts",
-      "assignments": [
-        {
-          "id": "P033",
+          "id": "P001",
           "stop": 1,
-          "kind": "standard",
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P002",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P034",
+          "stop": 2,
+          "kind": "hazmat",
           "window_start": 0,
           "window_end": 1,
           "units": 1,
@@ -694,9 +896,19 @@
           "slot": 0
         },
         {
-          "id": "P113",
-          "stop": 1,
-          "kind": "standard",
+          "id": "P084",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P098",
+          "stop": 2,
+          "kind": "hazmat",
           "window_start": 0,
           "window_end": 1,
           "units": 1,
@@ -720,7 +932,27 @@
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
+          "slot": 0
+        },
+        {
+          "id": "P018",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 0
+        },
+        {
+          "id": "P033",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V2",
           "slot": 0
         },
         {
@@ -730,7 +962,7 @@
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 0
         },
         {
@@ -740,7 +972,7 @@
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 0
         },
         {
@@ -750,17 +982,7 @@
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V3",
-          "slot": 0
-        },
-        {
-          "id": "P034",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V4",
+          "vehicle": "V2",
           "slot": 0
         },
         {
@@ -770,123 +992,13 @@
           "window_start": 0,
           "window_end": 1,
           "units": 1,
-          "vehicle": "V4",
+          "vehicle": "V2",
           "slot": 0
         },
         {
-          "id": "P001",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P003",
+          "id": "P019",
           "stop": 3,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P037",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P082",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P097",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P102",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P116",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 1
-        },
-        {
-          "id": "P085",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 1
-        },
-        {
-          "id": "P098",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 1
-        },
-        {
-          "id": "P101",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 1
-        },
-        {
-          "id": "P118",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 1
-        },
-        {
-          "id": "P018",
-          "stop": 2,
-          "kind": "standard",
+          "kind": "fragile",
           "window_start": 0,
           "window_end": 1,
           "units": 1,
@@ -914,6 +1026,16 @@
           "slot": 1
         },
         {
+          "id": "P051",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
           "id": "P067",
           "stop": 3,
           "kind": "fragile",
@@ -924,17 +1046,7 @@
           "slot": 1
         },
         {
-          "id": "P081",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 1
-        },
-        {
-          "id": "P099",
+          "id": "P083",
           "stop": 3,
           "kind": "fragile",
           "window_start": 1,
@@ -954,49 +1066,29 @@
           "slot": 1
         },
         {
-          "id": "P002",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P019",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 0,
-          "window_end": 1,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P051",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P083",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 1
-        },
-        {
-          "id": "P084",
+          "id": "P004",
           "stop": 4,
           "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P037",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P081",
+          "stop": 1,
+          "kind": "standard",
           "window_start": 0,
           "window_end": 1,
           "units": 1,
@@ -1004,17 +1096,77 @@
           "slot": 1
         },
         {
-          "id": "P038",
+          "id": "P082",
           "stop": 2,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P097",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P099",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P113",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P003",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
           "units": 1,
           "vehicle": "V1",
           "slot": 2
         },
         {
-          "id": "P068",
+          "id": "P005",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P022",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P052",
           "stop": 4,
           "kind": "standard",
           "window_start": 1,
@@ -1024,8 +1176,28 @@
           "slot": 2
         },
         {
+          "id": "P101",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
           "id": "P117",
           "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P118",
+          "stop": 2,
           "kind": "hazmat",
           "window_start": 1,
           "window_end": 2,
@@ -1044,73 +1216,33 @@
           "slot": 2
         },
         {
-          "id": "P022",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 2
-        },
-        {
-          "id": "P024",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 2
-        },
-        {
-          "id": "P069",
+          "id": "P053",
           "stop": 1,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
           "units": 1,
           "vehicle": "V2",
           "slot": 2
         },
         {
-          "id": "P007",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 2
-        },
-        {
-          "id": "P039",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 2
-        },
-        {
-          "id": "P052",
+          "id": "P068",
           "stop": 4,
           "kind": "standard",
           "window_start": 1,
           "window_end": 2,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 2
         },
         {
-          "id": "P072",
-          "stop": 4,
+          "id": "P085",
+          "stop": 1,
           "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
+          "window_start": 1,
+          "window_end": 2,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 2
         },
         {
@@ -1120,73 +1252,83 @@
           "window_start": 1,
           "window_end": 2,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 2
         },
         {
-          "id": "P119",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 2
-        },
-        {
-          "id": "P004",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 2
-        },
-        {
-          "id": "P005",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 2
-        },
-        {
-          "id": "P008",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 2
-        },
-        {
-          "id": "P053",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 1,
-          "window_end": 2,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 2
-        },
-        {
-          "id": "P090",
+          "id": "P102",
           "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P116",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P021",
+          "stop": 1,
           "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
+          "window_start": 2,
+          "window_end": 3,
           "units": 1,
           "vehicle": "V1",
           "slot": 3
         },
         {
-          "id": "P104",
+          "id": "P024",
           "stop": 4,
-          "kind": "standard",
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P038",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P069",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P070",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P086",
+          "stop": 2,
+          "kind": "hazmat",
           "window_start": 2,
           "window_end": 3,
           "units": 1,
@@ -1204,43 +1346,43 @@
           "slot": 3
         },
         {
-          "id": "P010",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 3
-        },
-        {
-          "id": "P021",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 3
-        },
-        {
-          "id": "P070",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 3
-        },
-        {
-          "id": "P071",
+          "id": "P007",
           "stop": 3,
           "kind": "standard",
           "window_start": 2,
           "window_end": 3,
           "units": 1,
-          "vehicle": "V2",
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P008",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P023",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P055",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
           "slot": 3
         },
         {
@@ -1264,291 +1406,21 @@
           "slot": 3
         },
         {
-          "id": "P103",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 3
-        },
-        {
-          "id": "P023",
+          "id": "P027",
           "stop": 3,
           "kind": "fragile",
-          "window_start": 2,
-          "window_end": 3,
+          "window_start": 4,
+          "window_end": 5,
           "units": 1,
-          "vehicle": "V4",
-          "slot": 3
+          "vehicle": "V3",
+          "slot": 5
         },
         {
-          "id": "P054",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 3
-        },
-        {
-          "id": "P055",
+          "id": "P043",
           "stop": 3,
           "kind": "fragile",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 3
-        },
-        {
-          "id": "P086",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 2,
-          "window_end": 3,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 3
-        },
-        {
-          "id": "P106",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 3
-        },
-        {
-          "id": "P011",
-          "stop": 3,
-          "kind": "standard",
           "window_start": 4,
           "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P028",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P042",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P058",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P076",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P088",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P121",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 4
-        },
-        {
-          "id": "P074",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 4
-        },
-        {
-          "id": "P025",
-          "stop": 1,
-          "kind": "standard",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 4
-        },
-        {
-          "id": "P108",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 4
-        },
-        {
-          "id": "P122",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 4
-        },
-        {
-          "id": "P009",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 4
-        },
-        {
-          "id": "P040",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 4
-        },
-        {
-          "id": "P041",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 3,
-          "window_end": 4,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 4
-        },
-        {
-          "id": "P057",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 4
-        },
-        {
-          "id": "P105",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 4
-        },
-        {
-          "id": "P012",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P026",
-          "stop": 2,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P060",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P089",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P091",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 5
-        },
-        {
-          "id": "P125",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V2",
-          "slot": 5
-        },
-        {
-          "id": "P014",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
           "units": 1,
           "vehicle": "V3",
           "slot": 5
@@ -1564,6 +1436,951 @@
           "slot": 5
         },
         {
+          "id": "P092",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 5
+        },
+        {
+          "id": "P031",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 7,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P032",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P047",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P064",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 7,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P095",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P111",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        }
+      ],
+      "tried": 694,
+      "runtime_ms": 35006.9208000059,
+      "unassigned": 60,
+      "conflicts": [],
+      "conflict_score": 0,
+      "depot_capacity_upper_bound": 112,
+      "structural_note": "125 parcels exceed the 112-unit upper bound under the documented one-load-per-vehicle-per-slot depot model.",
+      "slot_travel_budget": 360.0
+    },
+    {
+      "parcels": 125,
+      "status": "Conflicts remain",
+      "method": "Min-conflicts",
+      "assignments": [
+        {
+          "id": "P001",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P065",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P081",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P082",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P097",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P098",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P114",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 0
+        },
+        {
+          "id": "P002",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P018",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P033",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P034",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P036",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P084",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P113",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 0
+        },
+        {
+          "id": "P004",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 1
+        },
+        {
+          "id": "P005",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 1
+        },
+        {
+          "id": "P017",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 1
+        },
+        {
+          "id": "P052",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 1
+        },
+        {
+          "id": "P102",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 1
+        },
+        {
+          "id": "P022",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P035",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P049",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P051",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P083",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P099",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 1
+        },
+        {
+          "id": "P019",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P020",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P050",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P066",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P067",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P115",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 0,
+          "window_end": 1,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P116",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 1
+        },
+        {
+          "id": "P053",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P068",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P072",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P100",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P101",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P118",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 2
+        },
+        {
+          "id": "P003",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P021",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P086",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P117",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P120",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 2
+        },
+        {
+          "id": "P006",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P008",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P037",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P038",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P054",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P070",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P085",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 1,
+          "window_end": 2,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 2
+        },
+        {
+          "id": "P007",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P010",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P074",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P088",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P106",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 3
+        },
+        {
+          "id": "P041",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 3
+        },
+        {
+          "id": "P071",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 3
+        },
+        {
+          "id": "P090",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 3
+        },
+        {
+          "id": "P119",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 3
+        },
+        {
+          "id": "P122",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 3
+        },
+        {
+          "id": "P055",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P056",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P058",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 3
+        },
+        {
+          "id": "P023",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P024",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P039",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P069",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P087",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P103",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P104",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 2,
+          "window_end": 3,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 3
+        },
+        {
+          "id": "P009",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 4
+        },
+        {
+          "id": "P028",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 4
+        },
+        {
+          "id": "P040",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 4
+        },
+        {
+          "id": "P123",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 4
+        },
+        {
+          "id": "P121",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 4
+        },
+        {
+          "id": "P025",
+          "stop": 1,
+          "kind": "standard",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 4
+        },
+        {
+          "id": "P042",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 3,
+          "window_end": 4,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 4
+        },
+        {
+          "id": "P060",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 4
+        },
+        {
+          "id": "P089",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 4
+        },
+        {
+          "id": "P026",
+          "stop": 2,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P044",
+          "stop": 4,
+          "kind": "hazmat",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P105",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P107",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P108",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 5
+        },
+        {
+          "id": "P011",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 5
+        },
+        {
+          "id": "P027",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 5
+        },
+        {
           "id": "P073",
           "stop": 1,
           "kind": "standard",
@@ -1574,39 +2391,29 @@
           "slot": 5
         },
         {
-          "id": "P107",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 5
-        },
-        {
-          "id": "P123",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 4,
-          "window_end": 5,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 5
-        },
-        {
-          "id": "P124",
+          "id": "P076",
           "stop": 4,
           "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
+          "window_start": 4,
+          "window_end": 5,
           "units": 1,
           "vehicle": "V3",
           "slot": 5
         },
         {
-          "id": "P027",
+          "id": "P091",
           "stop": 3,
-          "kind": "fragile",
+          "kind": "standard",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 5
+        },
+        {
+          "id": "P012",
+          "stop": 4,
+          "kind": "hazmat",
           "window_start": 4,
           "window_end": 5,
           "units": 1,
@@ -1624,9 +2431,29 @@
           "slot": 5
         },
         {
-          "id": "P044",
-          "stop": 4,
+          "id": "P057",
+          "stop": 1,
           "kind": "hazmat",
+          "window_start": 4,
+          "window_end": 5,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 5
+        },
+        {
+          "id": "P059",
+          "stop": 3,
+          "kind": "fragile",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 5
+        },
+        {
+          "id": "P075",
+          "stop": 3,
+          "kind": "standard",
           "window_start": 5,
           "window_end": 6,
           "units": 1,
@@ -1644,6 +2471,16 @@
           "slot": 5
         },
         {
+          "id": "P014",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
           "id": "P030",
           "stop": 2,
           "kind": "standard",
@@ -1654,73 +2491,13 @@
           "slot": 6
         },
         {
-          "id": "P062",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 6
-        },
-        {
-          "id": "P075",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 6
-        },
-        {
-          "id": "P109",
-          "stop": 1,
+          "id": "P048",
+          "stop": 4,
           "kind": "hazmat",
           "window_start": 6,
           "window_end": 7,
           "units": 1,
           "vehicle": "V1",
-          "slot": 6
-        },
-        {
-          "id": "P046",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 6
-        },
-        {
-          "id": "P078",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 6
-        },
-        {
-          "id": "P110",
-          "stop": 2,
-          "kind": "standard",
-          "window_start": 5,
-          "window_end": 6,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 6
-        },
-        {
-          "id": "P015",
-          "stop": 3,
-          "kind": "standard",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V4",
           "slot": 6
         },
         {
@@ -1730,12 +2507,82 @@
           "window_start": 6,
           "window_end": 7,
           "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P094",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P112",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P125",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V1",
+          "slot": 6
+        },
+        {
+          "id": "P029",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
           "vehicle": "V4",
           "slot": 6
         },
         {
-          "id": "P079",
-          "stop": 3,
+          "id": "P046",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 6
+        },
+        {
+          "id": "P061",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 6
+        },
+        {
+          "id": "P062",
+          "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 6
+        },
+        {
+          "id": "P078",
+          "stop": 2,
           "kind": "standard",
           "window_start": 6,
           "window_end": 7,
@@ -1744,8 +2591,18 @@
           "slot": 6
         },
         {
-          "id": "P094",
+          "id": "P110",
           "stop": 2,
+          "kind": "standard",
+          "window_start": 5,
+          "window_end": 6,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 6
+        },
+        {
+          "id": "P124",
+          "stop": 4,
           "kind": "standard",
           "window_start": 5,
           "window_end": 6,
@@ -1757,36 +2614,6 @@
           "id": "P013",
           "stop": 1,
           "kind": "standard",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 7
-        },
-        {
-          "id": "P061",
-          "stop": 1,
-          "kind": "hazmat",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 7
-        },
-        {
-          "id": "P080",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V1",
-          "slot": 7
-        },
-        {
-          "id": "P029",
-          "stop": 1,
-          "kind": "hazmat",
           "window_start": 6,
           "window_end": 7,
           "units": 1,
@@ -1804,30 +2631,70 @@
           "slot": 7
         },
         {
-          "id": "P016",
+          "id": "P063",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 7,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 7
+        },
+        {
+          "id": "P080",
+          "stop": 4,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 7
+        },
+        {
+          "id": "P096",
           "stop": 4,
           "kind": "standard",
           "window_start": 7,
           "window_end": 7,
           "units": 1,
-          "vehicle": "V3",
+          "vehicle": "V2",
           "slot": 7
         },
         {
-          "id": "P031",
+          "id": "P109",
+          "stop": 1,
+          "kind": "hazmat",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V2",
+          "slot": 7
+        },
+        {
+          "id": "P015",
           "stop": 3,
-          "kind": "fragile",
-          "window_start": 7,
+          "kind": "standard",
+          "window_start": 6,
           "window_end": 7,
           "units": 1,
           "vehicle": "V3",
           "slot": 7
         },
         {
-          "id": "P063",
+          "id": "P032",
+          "stop": 4,
+          "kind": "fragile",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V3",
+          "slot": 7
+        },
+        {
+          "id": "P047",
           "stop": 3,
-          "kind": "standard",
-          "window_start": 7,
+          "kind": "fragile",
+          "window_start": 6,
           "window_end": 7,
           "units": 1,
           "vehicle": "V3",
@@ -1844,40 +2711,20 @@
           "slot": 7
         },
         {
-          "id": "P111",
-          "stop": 3,
-          "kind": "fragile",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V3",
-          "slot": 7
-        },
-        {
-          "id": "P032",
+          "id": "P016",
           "stop": 4,
-          "kind": "fragile",
-          "window_start": 6,
+          "kind": "standard",
+          "window_start": 7,
           "window_end": 7,
           "units": 1,
           "vehicle": "V4",
           "slot": 7
         },
         {
-          "id": "P047",
+          "id": "P031",
           "stop": 3,
           "kind": "fragile",
-          "window_start": 6,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 7
-        },
-        {
-          "id": "P048",
-          "stop": 4,
-          "kind": "hazmat",
-          "window_start": 6,
+          "window_start": 7,
           "window_end": 7,
           "units": 1,
           "vehicle": "V4",
@@ -1894,6 +2741,16 @@
           "slot": 7
         },
         {
+          "id": "P079",
+          "stop": 3,
+          "kind": "standard",
+          "window_start": 6,
+          "window_end": 7,
+          "units": 1,
+          "vehicle": "V4",
+          "slot": 7
+        },
+        {
           "id": "P095",
           "stop": 3,
           "kind": "fragile",
@@ -1904,19 +2761,9 @@
           "slot": 7
         },
         {
-          "id": "P096",
-          "stop": 4,
-          "kind": "standard",
-          "window_start": 7,
-          "window_end": 7,
-          "units": 1,
-          "vehicle": "V4",
-          "slot": 7
-        },
-        {
-          "id": "P112",
-          "stop": 4,
-          "kind": "standard",
+          "id": "P111",
+          "stop": 3,
+          "kind": "fragile",
           "window_start": 6,
           "window_end": 7,
           "units": 1,
@@ -1924,59 +2771,81 @@
           "slot": 7
         }
       ],
-      "tried": 0,
-      "runtime_ms": 3256.788900005631,
+      "tried": 5994,
+      "runtime_ms": 4748.071300011361,
       "unassigned": 0,
       "conflicts": [
         {
           "rule": "depot_bays",
           "parcels": [
-            "P001",
             "P003",
+            "P021",
+            "P086",
+            "P117",
+            "P120",
+            "P006",
+            "P008",
             "P037",
-            "P082",
-            "P097",
-            "P102",
-            "P116",
-            "P002",
-            "P019",
-            "P051",
-            "P083",
-            "P084",
-            "P018",
-            "P020",
-            "P035",
-            "P067",
-            "P081",
-            "P099",
-            "P115",
+            "P038",
+            "P054",
+            "P070",
             "P085",
-            "P098",
+            "P053",
+            "P068",
+            "P072",
+            "P100",
             "P101",
             "P118"
           ],
-          "penalty": 2
+          "penalty": 1
         },
         {
           "rule": "depot_bays",
           "parcels": [
             "P004",
             "P005",
-            "P008",
-            "P053",
-            "P006",
-            "P022",
-            "P024",
-            "P069",
-            "P007",
-            "P039",
+            "P017",
             "P052",
-            "P072",
-            "P100",
+            "P102",
+            "P019",
+            "P020",
+            "P050",
+            "P066",
+            "P067",
+            "P115",
+            "P116",
+            "P022",
+            "P035",
+            "P049",
+            "P051",
+            "P083",
+            "P099"
+          ],
+          "penalty": 1
+        },
+        {
+          "rule": "depot_bays",
+          "parcels": [
+            "P007",
+            "P010",
+            "P074",
+            "P088",
+            "P106",
+            "P023",
+            "P024",
+            "P039",
+            "P069",
+            "P087",
+            "P103",
+            "P104",
+            "P041",
+            "P071",
+            "P090",
             "P119",
-            "P038",
-            "P068",
-            "P117"
+            "P122",
+            "P055",
+            "P056",
+            "P058"
           ],
           "penalty": 2
         },
@@ -1984,130 +2853,68 @@
           "rule": "depot_bays",
           "parcels": [
             "P009",
-            "P040",
-            "P041",
-            "P057",
-            "P105",
-            "P011",
             "P028",
-            "P042",
-            "P058",
-            "P076",
-            "P088",
-            "P121",
+            "P040",
+            "P123",
             "P025",
-            "P108",
-            "P122",
-            "P074"
-          ],
-          "penalty": 2
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P010",
-            "P021",
-            "P070",
-            "P071",
-            "P023",
-            "P054",
-            "P055",
-            "P086",
-            "P106",
-            "P056",
-            "P087",
-            "P103",
-            "P090",
-            "P104",
-            "P120"
-          ],
-          "penalty": 2
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P012",
-            "P026",
+            "P042",
             "P060",
             "P089",
-            "P091",
-            "P014",
-            "P059",
-            "P073",
-            "P107",
-            "P123",
-            "P124",
-            "P027",
-            "P043",
-            "P044",
-            "P092",
-            "P125"
+            "P121"
           ],
-          "penalty": 2
+          "penalty": 1
+        },
+        {
+          "rule": "depot_bays",
+          "parcels": [
+            "P011",
+            "P027",
+            "P073",
+            "P076",
+            "P091",
+            "P012",
+            "P043",
+            "P057",
+            "P059",
+            "P075",
+            "P092",
+            "P026",
+            "P044",
+            "P105",
+            "P107",
+            "P108"
+          ],
+          "penalty": 1
         },
         {
           "rule": "depot_bays",
           "parcels": [
             "P013",
-            "P061",
-            "P080",
-            "P016",
-            "P031",
-            "P063",
-            "P093",
-            "P111",
-            "P029",
             "P045",
+            "P063",
+            "P080",
+            "P096",
+            "P109",
+            "P015",
             "P032",
             "P047",
-            "P048",
+            "P093",
+            "P016",
+            "P031",
             "P064",
-            "P095",
-            "P096",
-            "P112"
-          ],
-          "penalty": 2
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P015",
-            "P077",
             "P079",
-            "P094",
-            "P030",
-            "P062",
-            "P075",
-            "P109",
-            "P046",
-            "P078",
-            "P110"
-          ],
-          "penalty": 1
-        },
-        {
-          "rule": "depot_bays",
-          "parcels": [
-            "P017",
-            "P036",
-            "P049",
-            "P065",
-            "P033",
-            "P050",
-            "P113",
-            "P114",
-            "P034",
-            "P066"
+            "P095",
+            "P111"
           ],
           "penalty": 1
         }
       ],
-      "conflict_score": 14,
+      "conflict_score": 7,
       "depot_capacity_upper_bound": 112,
       "structural_note": "125 parcels exceed the 112-unit upper bound under the documented one-load-per-vehicle-per-slot depot model.",
       "slot_travel_budget": 360.0
     }
   ],
-  "smoke": true,
+  "smoke": false,
   "team": "Muhammad Saad bin Mazhar (508313) | Tooba Akram (534701) | Abeeha Noor (534659)"
 }

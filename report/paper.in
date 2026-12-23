@@ -1,0 +1,348 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\newcommand{\teamstamp}{@@team@@}
+\newcommand{\credit}{{\fontsize{5.8}{7}\selectfont\teamstamp}}
+\makeatletter
+\def\ps@identified{\def\@oddhead{}\def\@evenhead{}\def\@oddfoot{\hbox to\textwidth{\hfil\tiny\teamstamp\quad\thepage\hfil}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{identified}
+\raggedbottom
+\newcommand{\note}[1]{\par{\footnotesize #1\par}\medskip}
+\begin{document}
+\title{Smart City Delivery Control Tower\\
+Fleet Scheduling, Interception and Delay Risk}
+\author{\IEEEauthorblockN{Muhammad Saad bin Mazhar}\IEEEauthorblockA{CMS 508313}
+\and\IEEEauthorblockN{Tooba Akram}\IEEEauthorblockA{CMS 534701}
+\and\IEEEauthorblockN{Abeeha Noor}\IEEEauthorblockA{CMS 534659}}
+\maketitle
+\thispagestyle{identified}
+\begin{abstract}
+A delivery company can lose an entire load when a rival intercepts a vehicle. This makes a cheap path an incomplete measure of service. We extend the CS-370 delivery planner on official instance 6716c2c3 with adversarial search, constrained dispatch, a six-variable Bayesian network and a language interface. At six plies, pruning reduces a reference search from 1,662 visits to 242 with the same value. Both schedulers find valid daily assignments. Two bays limit throughput to 112 units under our loading rule, below the 125-unit stress demand. We evaluate 30 games, 30 fleet days and ten live dispatcher requests. On-time service averaged 56.52\% under round robin, 74.78\% under constrained scheduling and 75.00\% with risk weighting. Paired intervals leave the additional effect of risk weighting unresolved.
+\end{abstract}
+\begin{IEEEkeywords}
+adversarial search, fleet scheduling, Bayesian inference, decision support
+\end{IEEEkeywords}
+\section{Decision problem}
+A dispatcher must decide which vehicle should leave, what to load, and how to respond if a route changes after departure. These decisions interact. Holding a fragile parcel for calm wind can leave a bay unused. Sending many parcels together saves departures but exposes more orders to a single capture. A risk penalty can move a vehicle away from congestion and toward a rival.
+
+We ask three operational questions. Can short adversarial searches preserve decision quality while visiting fewer nodes? Can the fleet serve the assigned demand under a common loading rule? Does a risk-adjusted planner improve the fraction delivered on time when its decisions are executed in a stochastic city?
+
+\subsection{Scope and provenance}
+The instructor generator takes the three CMS identifiers printed above. We regenerated the city and project extension and compared all grid entries, metadata and settings against the committed files. All agreed. The same map underlies every experiment. Parcel streams and motion randomness vary while the generated geography stays fixed \cite{brief,lab}.
+\newpage
+@@map@@
+\note{Fig. 1. Official city. D marks the depot. Numbers mark stops. Dark cells are walls. Cream, green, brown and blue denote road, grass, mud and ford. Coordinates increase down and right.}
+\subsection{Agent specification}
+\textit{Performance.} The primary measure is the fraction of all offered orders delivered inside their windows. We report physical cost and interceptions separately because low expenditure can follow early fleet loss.
+
+\textit{Environment.} The $38\times38$ grid contains a depot at $(11,6)$ and stops at $(12,26)$, $(20,15)$, $(26,20)$ and $(16,0)$. Four couriers share two loading bays. Each vehicle carries seven units. A chaser can immobilize a courier. The day has eight slots.
+
+\textit{Actuators.} The tower assigns loads and departure slots, plans cardinal motion or waiting, and recomputes schedules. The dispatcher proposes simulator actions through a constrained tool interface.
+
+\textit{Sensors.} The simulator exposes locations, load states, clock phase and observed disruptions. Risk queries accept partial evidence. The model estimates unobserved binary causes from training counts. The fleet experiment supplies simulated weather, fatigue and event indicators directly.
+\clearpage
+\section{Routing and adversarial decisions}
+\subsection{State and transition}
+The reused planner represents a state as $s=(x,M,t,u)$, where $x$ indexes a free cell, $M$ is a delivery bit mask, $t$ is the action phase modulo six and $u$ is the optional permit count. The permit is disabled throughout. An action increments $t$ once, even if it causes two physical entries. A move into a wall is illegal. The voluntary entry is followed by an east, north or west drift at phases 0, 2 or 4 respectively. At other phases wind is calm. A blocked drift is cancelled.
+
+Let $L(s,a)$ list the physical entries in order. Each entry adds its stop bit, including a stop crossed before drift. Terrain prices $b$ are 1, 3, 7 and 8 in the order given in Fig. 1. The assigned rush twist uses our stated multiplier
+\[
+ c(s,a)=\left(1+\mathrm{I}_{t\in\{2,3\}}\right)
+ \sum_{y\in L(s,a)} b(y).
+\]
+A sheltered wait costs one base unit in the ordinary planner. A docking query sets the goal bit only when the final cell equals the depot or requested endpoint. This distinction prevents a vehicle from loading after wind has carried it beyond the depot.
+
+\subsection{Terrain relaxation}
+The search uses A* \cite{hart}. Remove the timing restrictions and drift obligation, retain walls, and charge ordinary terrain on each entered cell. Reverse Dijkstra computes the directed distance $d$ to each stop. For outstanding set $U$ our lower bound is
+\[
+ h(s)=\min_{j\in U}d(x,j)+
+ \mathrm{MST}_{U}\{\min(d(i,j),d(j,i))\}.
+\]
+Set $h=0$ when $U$ is empty. The first term bounds work to the first new delivery. The sequence of later first visits connects the outstanding stops. Replacing each segment by its cheaper directed relaxation and taking a minimum spanning tree cannot increase that cost. Each charged drift is a legal path segment in the relaxation. Waiting cannot reduce the bound below a necessary physical entry. The argument also holds for nonnegative risk surcharges with a fixed cost map.
+
+\subsection{Reuse during simulation}
+The route adapter removes duplicate destinations while keeping the separate parcel records. It returns the full entry path and voluntary instructions. A slip invalidates the remaining instructions. The next plan starts at the realized location and phase. A priority request first plans to the named stop, then continues from the actual endpoint of that action. Shared city objects cache terrain and transitions, while each request supplies its own initial mask and phase.
+\newpage
+\subsection{Alternating local game}
+A courier maximizes utility and its opponent minimizes it. The search window extends three cells in each direction from the courier at the root. Voluntary and forced entries must stay in the window. The rival can wait or move one free cardinal step. If the opponent has no successor in the window it stays in place. This boundary approximation can suppress a useful escape.
+
+Terminal capture has utility $-10^5$ and completing the final delivery has utility $10^5$. Capture takes priority if a move crosses the chaser. At depth zero we evaluate nonterminal states by
+\[
+ V=-h(s)+w\min(8,\|x-r\|_1)+60|M|+0.5d_x .
+\]
+Here $r$ is the rival position, $|M|$ counts delivered stops and $d_x$ counts free cardinal neighbors. The distance cap limits rewards for fleeing. Mobility breaks near ties in favor of escape options. The delivery term rewards an irreversible gain. Section III tests the tradeoff between safety and progress.
+
+@@depth@@
+@@curve@@
+\note{Fig. 2. Visits including the root and terminal nodes. Both methods begin at the depot with the smallest indexed reachable rival cell at Manhattan distance three.}
+Ordered Alpha--Beta sorts children by static utility, with the maximizing side trying high scores first. It stops a branch when $\alpha\geq\beta$ \cite{knuth}. At depth six it eliminates 85.4\% of visits. At depth two, scoring children costs enough that pruning can take longer despite visiting four fewer nodes. These counts describe one root, and equal values can still admit different tied moves.
+\clearpage
+\section{Tuning and held-out games}
+\subsection{Calibration design}
+We varied only the safety coefficient. Holding the other three weights fixed makes the comparison interpretable and limits the risk of choosing parameters to fit a few games. Each candidate faces the same four starting seeds, 6100 through 6103, for up to 45 turns at the assigned six-ply depth. For game $i$ let $m_i$ be the number of stops reached. The calibration objective is
+\[
+ J(w)=\sum_i(10\mathrm{I}_{\text{survived},i}+m_i).
+\]
+Ten points exceed the four stops available in a single game. The objective rewards surviving long enough to finish a route. A short game can also reward excessive caution, so the held-out test allows 130 turns and distinguishes a draw from a win.
+@@tune@@
+The selected coefficient is $w=@@chosen@@$. Increasing safety from 0.5 to 2.5 gains ten points. Increasing it further to 6 reduces the score by two. The intermediate setting preserves incentives to cross narrow corridors. A two-point gap on four trials offers weak evidence of stability. A wider sweep would require a new validation set.
+
+\subsection{Rules of play}
+The rival starts at a uniformly sampled reachable cell with Manhattan distance three to five from the depot. The courier chooses its first action by Alpha--Beta. Each turn carries a 0.12 chance of a slip to another legal successor when available. A nonterminal slip triggers an OEL call from the displaced state. The next local game still chooses the move. The global call recomputes a candidate path and does not override the game tree.
+
+The actual chaser replies by greedily minimizing courier utility over its legal steps and waiting. This is less demanding than a chaser executing a fresh six-ply search. A win requires all four deliveries without capture. The game ends on capture, completion or the turn bound. A courier that delivers three parcels and then loses still records a loss.
+
+\subsection{Independent sampling unit}
+The 30 evaluation seeds run from 6716 through 6745. Each seed determines the initial opponent and a pseudorandom motion stream. Treating every turn as an independent trial would overweight long surviving games. We use the game as the sampling unit.
+\newpage
+@@games@@
+\note{Rates and limits in percent. Each row compares one outcome to all other outcomes.}
+For count $k$, $n=30$, $\hat p=k/n$ and $z=1.96$, the Wilson endpoints are \cite{wilson}
+\[
+ \frac{\hat p+z^2/(2n)\ \pm\
+ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}.
+\]
+The sample contains 21 wins and nine losses. Zero observed draws still allow a draw probability above ten percent at the upper confidence limit. These are marginal intervals on one city. They do not measure uncertainty across independently generated maps.
+
+@@gameplot@@
+\note{Fig. 3. Red bars indicate losses and green bars indicate wins. An initial route calculation is excluded from replans.}
+The courier experienced @@slipssum@@ slips over @@turnssum@@ turns. It requested @@replanssum@@ new paths, a mean of @@replans@@ per game with a 95\% Student interval. A terminal displacement can end the need for a new route. Seed 6732 loses on turn six without a slip, while seed 6739 wins despite 17 slips. The contrast illustrates exposure time. Surviving longer creates more opportunities to slip.
+
+In six of the nine losses no stop was reached. The remaining three losses each followed one delivery. Early exposure near the depot is therefore a plausible target for testing alternative opening moves. These observations cannot establish that changing only the first move would have prevented capture.
+\clearpage
+\section{Fleet assignment under limited capacity}
+\subsection{Variables and domains}
+For each parcel $i$ choose one value $X_i=(v_i,s_i)$ from the four vehicles and slots 0 through 7. Each parcel has a unit size, destination, class and inclusive two-slot window. Standard loads can use any vehicle. V1 and V2 also support hazmat. V3 also supports fragile. V4 supports both special classes. Keeping V4 available can preserve options for later assignments even when the first feasible solution leaves it unused.
+
+The generator specifies counts and capabilities. Our parcel generator cycles through two candidate departures per slot, chooses a supported class and samples a window covering that candidate. Stops cycle across the four destinations. This creates clustered demand and makes the daily problem easier than independent random windows. A candidate generator does not certify a schedule. Every returned load still undergoes the following checks.
+
+\begin{center}\footnotesize\textsc{IV. Feasibility conditions}\par\smallskip
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lp{2.22in}@{}}\toprule
+Rule&Check\\\midrule
+Window&$a_i\le s_i\le b_i$. Execution also checks the actual arrival time.\\
+Class&Parcel class belongs to the assigned vehicle's capability set.\\
+Capacity&At most seven units in a vehicle-slot load.\\
+Travel&Planned depot tour plus docking return costs at most 360 units.\\
+Depot&At most two distinct loading vehicles per slot, zero in an outage.\\
+Wind&Fragile loads may depart only at calm phases 1, 3 or 5.\\\bottomrule
+\end{tabular}\par\smallskip\credit\end{center}
+The travel check plans a joint route for distinct destinations, then pays a return from the actual endpoint at the resulting phase. It can reject a group whose particular planned tour is too expensive even if another stop order would make a cheaper closed tour. It is a conservative scheduling test. Movement noise and interceptions are evaluated later.
+
+\subsection{Backtracking}
+Minimum remaining values selects the smallest filtered domain. Ties prefer a requested priority stop, earlier deadline and parcel identifier. The solver tries earlier slots first. After a tentative assignment, forward checking removes values inconsistent with the partial schedule for every unassigned parcel. An empty domain ends the branch. The solver retains the largest legal partial assignment reached before a bound.
+\newpage
+\subsection{Min-conflicts}
+Local search initializes a random domain value per parcel. It selects a parcel involved in a violation, evaluates every candidate reassignment and breaks minimum-penalty ties randomly. The score sums excess load units, excess vehicles at each bay group and unit penalties for invalid domains or overlong tours. A complete assignment can have positive penalty.
+
+@@csp@@
+\note{BT denotes backtracking and MC denotes min-conflicts. Open counts unassigned parcels. Tries count attempted bindings for BT and scored candidate moves for MC.}
+@@loads@@
+\note{Fig. 4. Units per vehicle and slot in the first daily backtracking solution. A zero denotes an unused departure.}
+\subsection{Reading the comparison}
+Both methods solved the daily problem. Backtracking found a legal solution in 41 bindings. Min-conflicts evaluated 108 candidate changes. These measures count different work. The common planner cache warms during forward checking, so the shorter local-search runtime includes reuse of earlier travel costs. This experiment does not establish a general speed ordering.
+
+The comparison uses seed 6716, a 35-second check on each solver, a 20,000-binding ceiling for backtracking and at most 1,000 repair iterations. A single route check can extend a wall-clock limit. Under stress, backtracking reached its time bound with 65 legally assigned parcels. Local search placed all 125 but left seven excess bay uses spread over six slots. Neither is a valid full dispatch.
+
+The structural bound explains why more search alone cannot fix this case. One load per vehicle per slot and two distinct departures imply at most $8\times2\times7=112$ units. At least 13 units must remain unserved even before route constraints. The gap follows from our loading convention. A model allowing multiple sequential bay uses within a slot would require explicit bay occupancy intervals and new travel checks. It would change the experiment.
+\clearpage
+\section{Learning delivery risk}
+\subsection{Causal assumptions}
+Let $W$ denote rain, $R$ rush hour, $F$ fatigue, $E$ a public event, $C$ congestion and $D$ delay. Each variable is binary. The directed graph encodes the factorization
+\begin{align*}
+P(W,R,F,E,C,D)={}&P(W)P(R)P(F)P(E)\\
+ &P(C\mid W,R,E)P(D\mid W,R,C,F).
+\end{align*}
+The independent roots are a modeling choice. A public event affects delay through congestion. Rain can slow movement even on a clear road, so it has a direct edge to delay. Fatigue changes completion time without changing the city's traffic.
+@@bn@@
+\note{Fig. 5. Network structure specified before sampling. Arrows indicate the parent sets used for count estimation.}
+\subsection{Training population}
+We ran 3,000 synthetic duration trials with seed 6716. Each trial sampled a destination and departure phase uniformly. We reused the 24 corresponding OEL docking costs $B$ from depot to stop. The simulator sampled rain, fatigue and event flags with probabilities 0.28, 0.23 and 0.16 respectively. Rush follows the phase. Congestion was sampled with probability
+\[
+ \min(0.95,0.06+0.20W+0.30R+0.40E).
+\]
+The normalized duration was
+\[
+ T/B=1+0.10W+0.43C+0.23F+0.05R+\epsilon,
+\]
+where $\epsilon$ is Gaussian with mean zero and standard deviation 0.105. A trial is delayed when $T>1.32B$. Congestion alone tends to cross the threshold. Fatigue makes smaller traffic shocks consequential.
+
+Because $B$ cancels in the threshold comparison, long routes do not inherently have higher learned delay probability. Spatial variation enters through the congestion evidence assigned to cells. This matters when interpreting the map as a decision aid.
+\newpage
+\subsection{Complete conditional tables}
+For each parent configuration $u$ we counted zeros and ones separately and used
+\[
+ \widehat P(X=1\mid u)=\frac{n_1(u)+1}{n_0(u)+n_1(u)+2}.
+\]
+The other probability is its complement. In each table the bits follow the listed parent order from left to right. Smoothing avoids certainty when a small sample contains no negative examples.
+@@priors@@
+@@cong@@
+@@delay@@
+Every node has 3,000 observations divided among its rows. For example, congestion under rain, rush and an event occurs in 47 of 51 trials. The smoothed estimate is $48/53$. In contrast, the all-zero parent row has 1,215 trials. Identical rounding precision must not be read as equal certainty. The raw training file retains the base cost, realized duration and all six indicators so these tabulations can be reconstructed.
+\clearpage
+\section{Inference and route choice}
+\subsection{Exact and sampled queries}
+We supplied the learned tables to pgmpy and checked normalization and parent cardinalities. Variable elimination computes the requested posterior by multiplying factors, applying observed values, summing hidden states and normalizing \cite{pgm}. Independent enumeration over the $2^6$ joint assignments provided a numerical check for the first query.
+
+The handwritten rejection sampler draws the four roots, then congestion and delay. It discards draws inconsistent with any observed variable. If $A$ samples survive and $K$ have target value one, the estimate is $K/A$. We return an unavailable estimate if $A=0$. Each budget restarts the same pseudorandom seed so its first 1,000 draws are shared.
+
+\begin{enumerate}
+\item What is $P(D=1\mid W=1,R=1)$?
+\item What is $P(E=1\mid C=1)$?
+\item What is $P(E=1\mid C=1,W=1)$?
+\end{enumerate}
+@@queries@@
+The first query retains only 99 of the first 1,000 samples. Raw draw count therefore understates the uncertainty of the estimate. The larger budget reduces absolute error for all three queries here. This comparison uses a single stream, so it cannot guarantee monotone improvements on other seeds.
+
+\subsection{Explaining away}
+An observed traffic jam raises the probability of a public event from its marginal estimate near 17.2\% to 36.35\%. Learning that it is raining reduces that posterior to 28.80\%. Both rain and an event can explain the congestion. Observing the common effect makes the two independent roots dependent. Evidence for one cause reduces the need for the other. The event remains more likely than under the unconditional prior.
+
+The decrease is about 7.55 percentage points. It does not show that rain prevents public events. Any interface summarizing the result should display the evidence after conditioning. A dispatcher who drops the congestion observation would be answering a different question.
+
+\subsection{Consistency with simulation}
+The training target is a relative duration threshold on one leg. The fleet metric counts parcel arrivals inside assigned windows. The network informs planning and simulated delay draws, but a posterior of 0.69 does not imply that 69\% of a fleet's parcels will miss their windows.
+\newpage
+\subsection{From a posterior to a path}
+For a snapshot of evidence $e$, each traversable cell receives an entry cost
+\[
+ b_e(y)=b(y)[1+1.59P(D=1\mid e,C(y))].
+\]
+The congestion mask covers rows 8 through 28 and columns 18 through 22. A public event adds cells within Manhattan distance seven of stop 1. Unless observed explicitly, congestion is set high inside and low outside this mask. The coefficient 1.59 comes from the official project extension. The corridor geometry is a group assumption.
+
+Each plan freezes rush evidence at departure unless provided explicitly. The ordinary rush multiplier still changes at every action phase. Replanning can refresh the risk surface. This approximation avoids marginalizing over all future traffic states but can double-count rush effects because training already included rush.
+@@routes@@
+\note{Fig. 6. Depot to stop 3, phase zero, rain and a public event. The orange solid path minimizes ordinary travel cost. The dashed blue path uses the conditional entry weights.}
+The search for an illustrative pair scanned stops in official order and phases from zero to five. It retained the first solution with different sets of visited cells. This rules out a difference consisting solely of waiting. The resulting destination is $(26,20)$. The ordinary route takes 35 actions with cost 113. The risk-aware route takes 49 actions with objective 174.01. Both reach the requested stop.
+
+The two numbers use different units of evaluation. Subtracting them would confound extra motion with the risk multiplier. The example establishes sensitivity to evidence. Section VIII compares policies under the same realized cost definition to assess operational consequences.
+\clearpage
+\section{A day in the control tower}
+\subsection{Three policies}
+C0 assigns eligible parcels by a capability-compatible round robin. It has no CSP lookahead. C1 replaces that assignment with backtracking and forward checking. C2 keeps the C1 scheduler and adds the risk surface to outbound and return planning. All three enforce physical capacity, bay access, calm departure for fragile loads, availability, slips and the chaser. Thus the baseline retains the physical environment needed for comparison.
+
+The schedule for C1 and C2 uses ordinary OEL travel feasibility. A risk-aware detour can take longer than the nominal schedule. The distinction lets us isolate a routing change while keeping the allocation rule fixed. It also creates a potential source of missed windows.
+
+\subsection{Execution clock}
+A slot permits 121 motion rounds and a travel budget of 360 per vehicle. The global phase at round $j$ of slot $s$ is $(121s+j)\bmod 6$. Each slot starts one phase later than the previous slot. A vehicle can take a final action that crosses its remaining budget. It then waits for the next slot. The arrival check includes the full action charge. A parcel delivered in slot $s$ after cumulative spending $B_v$ is on time when
+\[
+ a_i\le s+B_v/360\le b_i+1.
+\]
+We count all 46 offered parcels in the denominator, including intercepted, expired and stranded orders.
+
+At the beginning of each slot, the controller applies any disruption and expires pending orders whose windows have ended. The CSP sees only remaining pending work, unavailable vehicles, current depot restrictions and vehicles already in transit. Scheduled loads cannot be reassigned after departure. The controller recomputes the schedule whenever pending work remains, including disruption slots. A pending parcel without any feasible domain can cause an empty schedule, even if other orders are individually serviceable.
+
+\subsection{Motion and capture}
+The vehicle follows its voluntary action sequence until the chaser is within four Manhattan steps. It then consults the local game. A changed action or slip invalidates stale instructions. If the courier crosses the rival it loses undelivered cargo immediately. After the vehicles move, the chaser steps toward the nearest active courier. Returned vehicles at the depot are outside this pursuit rule. A captured vehicle cannot accept new assignments.
+\newpage
+\subsection{Assigned disruption sequence}
+\begin{itemize}
+\item At slot 2, five urgent standard parcels join the queue with windows covering slots 2 and 3.
+\item At slot 3, the zero-based vehicle index 1 disables V2 for the remainder of the day. Cargo still aboard becomes stranded.
+\item At slot 6, the depot stops loading for one slot. A courier already on the road can finish its tour.
+\end{itemize}
+The event list specifies when the controller must respond. It does not guarantee that an event has an additional effect. A vehicle may already have been intercepted before its scheduled breakdown.
+
+\subsection{Worked trace for seed 6716}
+Under C2 the initial solver assigned 41 parcels. At slot 1 it found placements for 34 pending parcels before V1 was intercepted. Five urgent orders then arrived for stops 3, 4, 2, 2 and 2. At slot 2 the solver placed 31 pending orders. V2 was intercepted during this slot. Its scheduled breakdown at slot 3 therefore removed no additional vehicle. The next solver call placed 24 pending orders.
+
+This day finished with 43 on-time deliveries, three interceptions and a total cost of 3399.10. The implementation recorded 93 slips and 146 planner calls. The latter include initial and return trips, unlike the post-slip game counts in Section III. The fleet lost vehicles but still delivered most orders. A capture on the way back can disable future departures without losing the load just delivered.
+
+\subsection{Accounting for delay}
+Let $c$ be the realized terrain charge including rush and drift. We sample a delay at the endpoint using the current phase and vehicle evidence. With $Z$ a Bernoulli draw from that probability and $U$ uniform on $[0.4,1.1]$, the logged charge is
+\[
+ C_{\rm step}=c(1+ZU).
+\]
+The daily total sums these charges over every vehicle, including failed trips and return motion. We use the same equation for every policy. The risk objective used internally by C2 never enters this total directly.
+
+The model uses cost as a proxy for elapsed travel, while pursuit advances by rounds. A slow move consumes more budget but does not give the chaser extra steps. A continuous-time pursuit model would change both capture exposure and arrival times. The present results should be interpreted within this discrete clock.
+\clearpage
+\section{Paired fleet comparison}
+The experimental unit is a complete day. Seeds 6716 through 6725 specify ten scenarios, each run once per policy. Within each triple the initial parcels, weather, fatigue, event indicator and five urgent stops agree. Using a separate random stream for urgent arrivals prevents earlier route decisions from changing demand. Motion randomness advances with each action. Different policies need not encounter identical slips.
+@@days@@
+\note{Within each group the column order is C0, C1 and C2. Each day offers 46 orders. The first three counts exclude late deliveries.}
+@@means@@
+For ten daily values with sample mean $\bar x$ and standard deviation $s$, we report
+\[
+ \bar x\ \pm\ t_{0.975,9}s/\sqrt{10}.
+\]
+These Student intervals are approximate. Captures are bounded integer counts and the on-time fraction can reach one. Ten days provide little information about distributional shape. Orders share vehicles, so treating all 460 parcels as independent observations would understate clustering.
+
+C1 and C2 each scheduled 80 times. Neither recorded a scheduling timeout during these days. A successful initial assignment did not guarantee feasibility after losses. Captured and broken vehicles can eliminate the last available carrier for a special class. A change in the first two slots can consequently affect all later departures.
+\newpage
+@@trajectory@@
+\note{Fig. 7. Measured outcomes per seed. Lines connect day indices for readability. Each day starts with a fresh fleet.}
+@@diff@@
+\note{The on-time differences are percentage points. Each interval uses ten paired day differences.}
+C0 completed 260 orders on time. C1 completed 344, an increase of 84. C2 completed 345. On day zero risk weighting gains 16 orders over C1. On day two it loses 15. The mean gain of 0.22 percentage points hides this reversal.
+
+C2 also has the lowest observed mean cost, about 204 units below C1. Its mean interception count rises by 0.3. All six paired intervals include zero. These results support further trials of scheduling. The evidence for risk weighting is narrower. It changes route choice, but these days do not establish a reliable service benefit. A follow-up should examine per-stop outcomes and weather before changing the coefficient.
+\clearpage
+\section{Natural-language dispatch}
+\subsection{Execution boundary}
+The Python service exposes four typed tools to the OpenAI Responses interface. The model receives the depot, stop coordinates and a vehicle directory with capacities and capabilities. Server code validates arguments before execution. Unknown fields are rejected. Phase is bounded to 0 through 5 and slot to 0 through 7. The vehicle and stop identifiers must belong to the assigned instance. Priority must refer to a selected destination.
+
+A typed argument can still encode the wrong intent. For example, reversing the priority on a two-stop route can pass a coordinate check. We specified a target tool and required argument subset for each request, then compared these fields to the live calls. We also inspected additional fields manually.
+
+\subsection{Live protocol}
+Ten independent requests used \texttt{gpt-6.1-terra}. Each loop permits at most four tool calls and five model responses. The evaluation executed the real tools. To limit transmitted data it sent conditional risk results back to the model but reduced other tool outputs to an execution acknowledgement. The evaluator retained the arguments and final text locally. The protocol tests selection and validation. It provides limited evidence about interpretation of a full simulation or schedule.
+
+@@live@@
+Each of the nine valid requests produced a single validated call. The invalid request produced no call and a request for corrected identifiers. We observed no wrong tool, invented vehicle or invented destination. Two routing choices deserve separate attention because the scoring rule leaves the risk toggle unspecified.
+
+\subsection{Risk questions}
+The first prompt asked for delay in rain at rush hour. The answer rounded the exact result to 69.2\%. The second asked about a public event given congestion. The model gave 36.4\% and described the event as less likely than its absence.
+\newpage
+The third prompt requested 1,000 rejection draws given driver fatigue. The reply reported 255 accepted draws, a sampled estimate of 48.2\% and an exact estimate of 49.4\%. It distinguished the estimates and did not confuse the acceptance count with the sample budget.
+
+\subsection{Route requests and implicit choices}
+Request four specified V1, stop 2 and phase zero. Request five named V3, stops 1 and 3, and priority 3. Both calls selected ordinary routing even though the tool class defaults to risk-aware planning. Neither prompt specified that preference. Request five also supplied the default phase zero. The strict schema requires concrete values, so the model made these choices on the user's behalf. Both calls pass the requested-field test. A stricter policy requiring agreement with the risk default would flag two exceptions.
+
+Request six explicitly requested risk-aware routing for V4 to stop 4 in rain. The model supplied the correct flag and weather. No extra traffic observations appeared. For all three requests it acknowledged execution while stating that the tool returned no path details. An execution acknowledgement cannot certify successful delivery or even a feasible route.
+
+\subsection{Schedule, simulation and invalid input}
+Request seven excluded V2 from slot 3 onward. Request eight prioritized stop 1 from slot zero. The scheduler treats priority as a tie breaker. An operator might expect a hard first-delivery guarantee. The interface should distinguish these meanings.
+
+The ninth request ran C0 with seed 6716 and disruptions switched off. It returned an acknowledgement without inventing metrics. This test is separate from the 30 disrupted days in Section VIII. Request ten deliberately named V99 and stop 9. The reply described the available ranges and requested a correction. Direct execution tests independently confirmed rejection of invalid identifiers.
+
+\subsection{Limits of the test}
+These prompts are short, in English and mostly explicit. Each involves a single turn. Conflicting requests, ambiguous landmarks or a conversation spanning several days may produce different behavior. Even ten passes in ten trials give a Wilson lower limit near 72\% under an independent Bernoulli model. Our purposive prompts only illustrate coverage. They cannot certify a population reliability rate.
+
+A useful design improvement is to resolve omitted risk choices from the active dashboard policy and show the effective setting before execution. An explicit third state for unspecified preferences would separate an inferred choice from a user decision. The saved transcripts permit future evaluations to apply that stricter criterion without repeating the live requests.
+\clearpage
+\section{Ethics and operational safeguards}
+\subsection{Who absorbs a routing penalty?}
+Stop 3 lies inside the assumed busy corridor. A vehicle assigned there can consume extra time avoiding cells classified as risky, leaving fewer rounds for later orders. A household waiting for medicine or a small business with a short receiving window may have fewer alternatives than a customer receiving a flexible order. All look identical to a metric that counts parcels equally.
+
+Designers chose the corridor. Its boundary does not come from measured neighborhood delay. Presenting it as a fact could lead an operator to mistake a modeling assumption for a property of the residents. A second problem arises if later training includes only completed trips. Areas receiving fewer trips will supply fewer observations. Avoidance could persist without new evidence.
+
+Before using the penalty operationally, we would publish on-time fractions by stop, class and window, including every offered order. We would compare ordinary and risk-aware plans for identical demand, inspect the worst-served stop and record reasons for skipped loads. Low sample counts should remain visible. A service floor and reviewed override could protect repeated deferrals. The current experiment does not enforce such a floor.
+
+\subsection{Drivers and sensitive observations}
+Fatigue is a synthetic binary draw. It is an inadequate basis for judging an individual. Treating a noisy prediction as evidence of negligence could discourage honest reporting. A fatigue signal should support rest and reassignment. Access should be limited, retention short and corrections available to the person affected. Model performance should be audited separately from employment decisions.
+
+\subsection{When a confident answer is wrong}
+An operator reading an execution acknowledgement may assume all parcels were assigned. The stress case shows why that inference is unsafe. A complete assignment can overload the depot. The dashboard exposes solver status, outstanding orders and conflicts. The language layer checks typed arguments, limits calls and presents a trace. These controls catch invalid requests but cannot determine every user's intention.
+
+For a real dispatch we would require an operator to review the vehicle, window, policy and outstanding violations before changing the fleet. Irreversible actions need an accountable decision maker and a recovery path. A model should never turn a conditional probability into a promise to a customer. A failed request should preserve the prior plan and explain the next decision in terms the customer can challenge.
+\newpage
+\section{Reproduction and limitations}
+The repository includes the official configuration, OEL copy and provenance hashes, learned tables, all training trials, game summaries, per-day parcel outcomes and dispatcher records. The experiment command runs locally. Tectonic compiles the IEEEtran source. The dashboard uses FastAPI and Three.js for routes, schedules, risk and recorded motion. The framework differs from the three interface options listed in the course brief.
+
+The comparison uses one map and a clustered workload. The integrated experiment both plans with and samples from the same fitted risk model. An independently generated test environment could expose model error more sharply. Solver timings depend on other processes, shared caches and machine speed. A time-bounded partial assignment can differ on another machine. Model responses may also vary across API calls.
+
+The strongest algorithmic result is exact agreement at the six reported depths. The capacity result follows analytically from the loading convention. Generalizing the small C2 advantage to another city would require more evidence. A larger paired experiment should vary arrival patterns and corridor boundaries and track late deliveries, stranded cargo and unserved demand separately.
+
+\section{Conclusion}
+The tower links a terrain planner to adversarial decisions, fleet constraints and probabilistic evidence. The courier won 21 of 30 games. Both schedulers handled ordinary demand, while the larger workload exceeded the modeled depot capacity. Scheduling produced the largest observed increase in on-time service. Risk weighting changed the physical path to stop 3 and had a small aggregate effect across ten days. The dispatcher selected the intended tools but exposed a policy ambiguity when routing preferences were omitted.
+
+\begin{thebibliography}{6}
+\raggedright
+\bibitem{brief} CS-370 Artificial Intelligence, Smart City Delivery Control Tower, semester project brief, pp. 1--4, course materials.
+\bibitem{lab} CS-370 Artificial Intelligence, Autonomous Delivery Agent, open-ended lab brief and instructor generator \texttt{oel\_instance.py}, course materials.
+\bibitem{hart} P. E. Hart, N. J. Nilsson, and B. Raphael, A formal basis for the heuristic determination of minimum cost paths, \emph{IEEE Trans. Syst. Sci. Cybern.}, vol. 4, no. 2, pp. 100--107, 1968.
+\bibitem{knuth} D. E. Knuth and R. W. Moore, An analysis of alpha-beta pruning, \emph{Artificial Intelligence}, vol. 6, no. 4, pp. 293--326, 1975.
+\bibitem{wilson} E. B. Wilson, Probable inference, the law of succession, and statistical inference, \emph{J. Amer. Statist. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927.
+\bibitem{pgm} D. Koller and N. Friedman, \emph{Probabilistic Graphical Models: Principles and Techniques}. MIT Press, 2009.
+\end{thebibliography}
+\end{document}
